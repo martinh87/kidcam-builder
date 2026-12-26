@@ -41,6 +41,12 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 
 Ein kleines Symbol oben links zeigt, welche App offen ist.
 
+### Fünf Designs
+
+![Hauptmenü und Startbild in den fünf Designs Ruhig, Tierbande, Klecks-Monster, Bastelpapier und Pixel-Spiel](docs/images/designs-de.png)
+
+Menü, Startbild und die anderen Bildschirme gibt es in fünf Designs, jedes in der Farbe deiner Kamera. In die Kamera kommt nur das ausgewählte.
+
 Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Hauptmenü. In den Einstellungen blättert man mit den Tasten links und rechts.
 
 ### Aussehen, Töne und Sprache
@@ -119,7 +125,7 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32.
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs und fünf Einträge im Hauptmenü.
 
 Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 
