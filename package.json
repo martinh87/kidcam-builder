@@ -1,5 +1,5 @@
 {
-  "name": "kidcam-firmware-builder",
+  "name": "kidcam-builder",
   "version": "1.37.0",
   "private": true,
   "license": "MIT",
