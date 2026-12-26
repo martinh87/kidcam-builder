@@ -76,7 +76,7 @@ If you like, the camera starts right in the photo mode after the start picture i
 
 Look under Settings > Version. A camera that already runs a firmware from the builder shows this version in the second line.
 
-**No firmware is included**, you need your own `H10.bin`. The supported file was shared in the community r/ThermalPrintCameras. The rights to the firmware belong to its authors, so please do not commit or attach firmware files here.
+**No firmware is included**, you need your own `H10.bin`. The supported file was shared by u/level27geek in the community r/ThermalPrintCameras: [post with the download](https://www.reddit.com/r/ThermalPrintCameras/comments/1y205zz/comment/19szile6pvssj/), [whole discussion](https://www.reddit.com/r/ThermalPrintCameras/comments/1y205zz/my_overview_of_greenkinder_compact_camera/). Many thanks! The rights to the firmware belong to its authors, so please do not commit or attach firmware files here.
 
 This is a private hobby project. It is not connected with the manufacturer of the camera.
 

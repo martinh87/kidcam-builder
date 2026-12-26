@@ -76,7 +76,7 @@ Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Ha
 
 Du findest die Version unter Einstellungen > Version. Läuft auf der Kamera schon eine Firmware aus dem Builder, steht sie dort in der zweiten Zeile.
 
-**Eine Firmware ist nicht enthalten**, du brauchst deine eigene `H10.bin`. Die unterstützte Datei wurde in der Community r/ThermalPrintCameras geteilt. Die Rechte an der Firmware liegen bei ihren Urhebern, lade hier deshalb bitte keine Firmware-Dateien hoch.
+**Eine Firmware ist nicht enthalten**, du brauchst deine eigene `H10.bin`. Die unterstützte Datei hat u/level27geek in der Community r/ThermalPrintCameras geteilt: [Beitrag mit dem Download](https://www.reddit.com/r/ThermalPrintCameras/comments/1y205zz/comment/19szile6pvssj/), [ganze Diskussion](https://www.reddit.com/r/ThermalPrintCameras/comments/1y205zz/my_overview_of_greenkinder_compact_camera/). Vielen Dank dafür! Die Rechte an der Firmware liegen bei ihren Urhebern, lade hier deshalb bitte keine Firmware-Dateien hoch.
 
 Dies ist ein privates Hobbyprojekt ohne Verbindung zum Hersteller der Kamera.
 
