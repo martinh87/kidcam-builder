@@ -56,7 +56,7 @@
   K.rgbTo565 = (r, g, b) => ((0x1f << 16) | (Math.round(r / 255 * 31) << 11) | (Math.round(g / 255 * 63) << 5) | Math.round(b / 255 * 31)) >>> 0;
   K.menuSizes = [2, 3, 4, 5, 6];
   // up/down key: index <= limit ? index + step : index - step
-  const GRID = { 2: { step: 1, limit: 0 }, 3: { step: 0, limit: 0 }, 4: { step: 2, limit: 1 }, 5: { step: 0, limit: 0, inOrder: true }, 6: { step: 3, limit: 2 } };
+  const GRID = { 2: { step: 1, limit: 0 }, 3: { step: 0, limit: 0 }, 4: { step: 2, limit: 1 }, 5: { rows: [3, 3, 4, 0, 2] }, 6: { step: 3, limit: 2 } };
 
   class Firmware {
     constructor(bytes, profile, reserve = 0) {
@@ -518,6 +518,17 @@
     }
 
     // --- main menu
+    /** Main menu with rows of different length: up and down go to the entry in the other row. next: for every entry the one above or below.
+        Both buttons use the original code of "down"; the list takes the place of the code of "up", which nothing calls any more. */
+    menuRows(next) {
+      const m = this.p.menuRows, d = this.p.versionWindow.runDelta, at = m.list + d;
+      if (next.some((k) => !(k >= 0 && k < next.length))) fail('Main menu: invalid rows');
+      const before = [0x84620000, sfi(LEU, 3, 2), 0x10000003, addi(3, 3, -3), 0x00000002, addi(3, 3, 3)];
+      const after = [0x84620000, (0x18800000 | at >>> 16) >>> 0, (0xa8840000 | at & 0xffff) >>> 0, 0xe0841800, 0x8c640000, 0x15000000];
+      before.forEach((w, i) => this.patch32(m.step + i * 4, w, after[i]));
+      this.patch32(m.list, 0xd7e14ffc, 0); this.patch32(m.list + 4, 0xd7e10ff4, 0); next.forEach((k, i) => { this.bytes[m.list + i] = k; });
+      this.patch32(m.up + 4, m.list + d, m.down + d);
+    }
     setMainMenu(keys) {
       const m = this.p.mainMenu, n = keys.length, grid = GRID[n];
       if (!grid) fail(`Main menu: ${n} entries are not supported`);
@@ -530,13 +541,12 @@
       this.patch32(c.rightLimit, sfi(GTU, 3, 5), sfi(GTU, 3, n - 1));
       this.patch32(c.leftWrap, addi(3, 0, 5), addi(3, 0, n - 1));
       this.patch32(c.findCount, sfi(NE, 4, 6), sfi(NE, 4, n));
-      for (const o of c.upDown) {
+      if (grid.rows) this.menuRows(grid.rows);
+      else for (const o of c.upDown) {
         this.patch32(o, sfi(LEU, 3, 2), sfi(LEU, 3, grid.limit));
         this.patch32(o + 8, addi(3, 3, -3), addi(3, 3, -grid.step));
         this.patch32(o + 16, addi(3, 3, 3), addi(3, 3, grid.step));
       }
-      // Rows of different length (3 + 2): up and down go to the previous and next entry, like left and right.
-      if (grid.inOrder) for (const [at, from, to] of c.upDownKeys) this.patch32(at, from, to);
       // Labels are part of the images now: always take the "hide labels" branch.
       const [a, b, d] = c.label;
       this.patch32(a, ori(14, 4, 0), addi(14, 0, 0));

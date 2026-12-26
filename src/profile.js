@@ -33,6 +33,8 @@
     })(),
     umlautGlyphs: [76, 85, 87], // drawn with a solid bar instead of two dots
 
+    // Main menu with rows of different length: step = code that finds the next entry, down = handler, up = table entry of that button, list = old handler of "up"
+    menuRows: { step: 0x57c88, down: 0x57c50, up: 0x91f60, list: 0x57cd0 },
     // Main menu: 6 x { u32 image resource, u32 task }
     mainMenu: {
       table: 0x115598,
@@ -40,7 +42,7 @@
         { key: 'photo', task: 4, res: 23 }, { key: 'video', task: 3, res: 20 }, { key: 'music', task: 9, res: 24 },
         { key: 'gallery', task: 5, res: 22 }, { key: 'coloring', task: 6, res: 25 }, { key: 'settings', task: 10, res: 21 },
       ],
-      code: { rightLimit: 0x57b94, leftWrap: 0x57c14, upDown: [0x57c8c, 0x57d0c], upDownKeys: [[0x91f64, 0x2054ed0, 0x2054dd0], [0x91f6c, 0x2054e50, 0x2054d54]], findCount: 0x57aac, label: [0x57744, 0x57748, 0x5774c], labelHide: 0x577e0 },
+      code: { rightLimit: 0x57b94, leftWrap: 0x57c14, upDown: [0x57c8c, 0x57d0c], findCount: 0x57aac, label: [0x57744, 0x57748, 0x5774c], labelHide: 0x577e0 },
     },
 
     // Settings list: count + 17 x { u32 config, u32 icon, u32 string, u32 optionCount, u32 options }
