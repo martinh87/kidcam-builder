@@ -2,7 +2,7 @@
 
 [English](README.md) · **Deutsch**
 
-Macht eine Kinder-Sofortbildkamera mit Thermodruck ruhiger, einfacher und persönlicher: eigenes Menü, eigene Bilder, eigene Töne, eigene Ausmalbilder.
+Macht aus einer Kinder-Sofortbildkamera mit Thermodruck eine freundliche, einfache Kamera für Kinder. Du entscheidest, wie viel sie kann: nur das Nötigste oder Expertenmodi mit Effekten, Bilderrahmen und mehr.
 Du öffnest deine Firmware-Datei im Browser, änderst, was du möchtest, und lädst eine neue Datei herunter. Nichts wird hochgeladen, nichts muss installiert werden.
 
 ![Vier Bildschirme der Kamera: Einschalten, Hauptmenü, Einstellungen und Ausschalten](docs/images/screens-de.png)
@@ -13,38 +13,50 @@ Du öffnest deine Firmware-Datei im Browser, änderst, was du möchtest, und lä
 
 ## Das geht
 
-**Aussehen**
+### So einfach oder so umfangreich, wie du willst
+
+Im Mittelpunkt steht eine freundliche, einfache Kamera, mit der Kinder allein zurechtkommen: wenige Tasten, klare Bilder, nichts, was sich aus Versehen verstellt.
+Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera mit:
+
+| | Einfach | Expertenmodus oder alles |
+|---|---|---|
+| Foto | nur Blitz und Zoom | dazu Bilderrahmen und Fotoeffekte, oder alle ursprünglichen Funktionen |
+| Video | nur Licht, Zeit und Akku | dazu Zeitlupe, Zeitraffer und Effekte, oder alle ursprünglichen Funktionen |
+| Hauptmenü | nur die Apps, die du auswählst, 2 bis 4 | bis zu 6 Apps |
+| Einstellungen | nur die Punkte, die du auswählst, der Rest behält einen festen Wert | alle Punkte |
+| Drucken | fragt vor dem Drucken | druckt sofort nach dem Foto |
+
+### Die Apps
+
+- **Foto:** aufgeräumtes Display, Blitz und Zoom auf den Richtungstasten. Im Expertenmodus Bilderrahmen im Live-Bild, im Foto und auf dem Ausdruck, mitgeliefert oder eigene.
+- **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück.
+- **Video:** einfache Ansicht mit Licht, Zeit und Akku. Im Expertenmodus Zeitlupe, Zeitraffer und Effekte mit Namen.
+- **Musik:** spielt MP3-Dateien von der SD-Karte. Große Knöpfe, Titel, Lautstärke und Zeit, dazu eine Liederliste, die das laufende Lied markiert.
+- **Ausmalen:** Bilder zum Ausdrucken und Ausmalen, fest in der Kamera oder auf der SD-Karte, in zufälliger Reihenfolge. 36 Bilder sind dabei.
+- **Labyrinth:** Die Kamera erfindet immer neue Labyrinthe zum Ausdrucken. Drei Stufen, als Sterne angezeigt, und acht Bildpaare wie Hund und Knochen.
+
+Ein kleines Symbol oben links zeigt, welche App offen ist.
+
+### Aussehen, Töne und Sprache
+
 - Ruhige, kindgerechte Bilder für alle Bildschirme, auf Wunsch mit dem Namen des Kindes
 - Figur und Hintergründe in der Farbe der Kamera: Hellblau, Hellgrün, Rosa, Violett, Dunkelgrau oder bunt
+- Der ausgewählte Eintrag im Menü hat einen blinkenden Rahmen, oder er ist farbig und die anderen sind grau
 - Eigene Bilder beim Ein- und Ausschalten, eine rundere Schrift, eine ruhigere Ladeanzeige
-
-**Bedienung**
-- Hauptmenü mit 2, 3, 4 oder 6 Einträgen, in deiner Reihenfolge und mit deinen Beschriftungen
-- Der ausgewählte Eintrag hat einen blinkenden Rahmen, oder er ist farbig und die anderen sind grau
-- Auswählen, welche Einstellungen im Kameramenü stehen; alle anderen bekommen einen festen Wert
-- Einfacher Fotomodus: hoch = Blitz, links/rechts = Zoom, aufgeräumtes Display; bei eingeschaltetem Blitz erscheint ein kleines gelbes Symbol
-- Einfache Ansicht in „Meine Bilder“: nur Zähler und Akku, Videos mit großem, rundem Abspielknopf
-- Symbol der App oben links bei Foto, Video, Musik, „Meine Bilder“, Ausmalen und im Labyrinth
-- Einfacher Videomodus mit Licht, Zeit und Akku; im Expertenmodus zusätzlich Zeitlupe, Zeitraffer und benannte Effekte
-- Kindgerechte Musik-Ansicht mit Titel und großen Knöpfen, dazu eine passende Liederliste, die das laufende Lied markiert
-- Expertenmodus für Fotos: mitgelieferte oder eigene Bilderrahmen
-- Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück, kurzes Drücken führt ins Hauptmenü
-- Automatisches Drucken lässt sich nur durch langes Drücken der Druckertaste umschalten, nicht durch kurzes
-- Einfache Meldungen beim Drucken, ohne „Jarvis“ und „Prompt“
-- Labyrinthe zum Ausdrucken: Die Kamera erfindet sie selbst, in drei Schwierigkeiten und mit acht Bildpaaren wie Hund und Knochen
-- Nachfrage „Drucken?“ nach dem Foto, wenn automatisch gedruckt wird
-
-**Inhalt**
-- Eigene Ausmalbilder, fest in der Kamera oder auf der SD-Karte, in zufälliger Reihenfolge. 36 Bilder sind dabei
 - Sanfte Töne oder eigene WAV-/MP3-Dateien; die Menümusik lässt sich abschalten
-- Sprache der Kamera, verständlichere Meldungen auf Deutsch, Englisch, Französisch, Italienisch und Spanisch, jeder Text ist änderbar
+- Verständlichere Meldungen auf Deutsch, Englisch, Französisch, Italienisch und Spanisch, jeder Text ist änderbar
 
-**Sicherheit**
+### Drucken
+
+- Nachfrage „Drucken?“ nach dem Foto, wenn automatisch gedruckt wird
+- Automatisches Drucken lässt sich nur durch langes Drücken der Druckertaste umschalten, nicht durch kurzes
+- Einfache Meldungen ohne „Jarvis“ und „Prompt“
+
+### Sicherheit
+
 - Die Vorschau wird aus der fertigen Firmware-Datei gezeichnet
 - Dateien aus dem Builder lassen sich wieder öffnen und weiterbearbeiten
 - Unter Einstellungen > Version steht dein eigener Text und darunter die Originalversion
-
-![Die Figur und das Hauptmenü in den sechs Farben](docs/images/colours-de.png)
 
 ## Unterstützte Kamera
 
@@ -84,9 +96,9 @@ Startet sie nicht mehr, brauchst du ein SPI-Programmiergerät mit 3,3 V (zum Bei
 
 ## Ausmalbilder
 
-- **Mitgeliefert:** 36 Bilder im Ordner `coloring/`. Im Builder bekommst du sie als fertigen Ordner `AUSMAL` für die SD-Karte, oder du wählst Bilder aus, die fest in die Kamera sollen.
+- **Mitgeliefert:** 36 Bilder im Ordner `coloring/`. Im Builder bekommst du sie als fertigen Ordner `COLORS` für die SD-Karte, oder du wählst Bilder aus, die fest in die Kamera sollen.
 - **In der Kamera:** Etwa 45 Bilder passen hinein. Du kannst auch alle entfernen, dann zeigt die Kamera nur die SD-Karte.
-- **Auf der SD-Karte:** Die Kamera zeigt alle JPG-Dateien aus dem Ordner `AUSMAL`, egal wie sie heißen.
+- **Auf der SD-Karte:** Die Kamera zeigt alle JPG-Dateien aus dem Ordner `COLORS`, egal wie sie heißen. Bis Version 1.29 hieß der Ordner `AUSMAL`. Benenne ihn beim Umstieg auf der Karte um.
 - **Eigene Bilder:** Am besten im Querformat 16:9 mit kräftigen schwarzen Linien auf Weiß, zum Beispiel 1920 x 1080 mit 12 bis 15 Pixel breiten Linien.
 
 PNG-Dateien kann die Kamera nicht lesen. „SD-Karten-Paket erstellen“ im Builder wandelt deine Bilder um. Wenn du die Dateien selbst erzeugst: Baseline-JPEG, 4:2:0, 640 x 360.
@@ -101,7 +113,6 @@ Auf einer echten Kamera getestet: alle Funktionen bis Version 1.27, außer den f
 
 Bisher nur in Vorschau und Simulation geprüft:
 - die einfache Bildansicht (1.21) und der kleinere Abstand zwischen Blitz und Drucker (1.23)
-- die neu gezeichneten kleinen App-Symbole (1.28)
 - ausgedruckte Ausmalbilder ohne das App-Symbol (1.25)
 - die französischen, italienischen und spanischen Meldungen
 

@@ -2,7 +2,7 @@
 
 **English** · [Deutsch](README.de.md)
 
-Make a kids' thermal print camera calmer, simpler and more personal: own menu, own pictures, own sounds, own coloring pages.
+Turns a kids' thermal print camera into a friendly, simple camera for children. You decide how much it can do: only the basics, or expert modes with effects, picture frames and more.
 You open your firmware file in the browser, change what you like and download a new file. Nothing is uploaded, nothing has to be installed.
 
 ![Four camera screens: power on, main menu, settings and power off](docs/images/screens-en.png)
@@ -13,38 +13,50 @@ You open your firmware file in the browser, change what you like and download a 
 
 ## What it can do
 
-**Look**
+### As simple or as advanced as you like
+
+The main goal is a friendly, simple camera that children can use on their own: few buttons, clear pictures, nothing they can change by accident.
+Many functions can be switched off or on one by one, so the camera can grow with your child:
+
+| | Simple | Expert mode or everything |
+|---|---|---|
+| Photo | flash and zoom only | plus picture frames and photo effects, or all original functions |
+| Video | light, time and battery only | plus slow motion, time lapse and effects, or all original functions |
+| Main menu | only the apps you choose, 2 to 4 | up to 6 apps |
+| Settings | only the entries you choose, all others keep a fixed value | all entries |
+| Printing | asks before it prints | prints right after the photo |
+
+### The apps
+
+- **Photo:** clean display, flash and zoom on the arrow buttons. In expert mode, picture frames in the live view, in the photo and on the print, included or your own.
+- **My pictures:** only counter and battery, videos have a large, round play button. Hold the back button to jump from the photo mode to the latest picture and back.
+- **Video:** simple display with light, time and battery. In expert mode, slow motion, time lapse and effects with their names.
+- **Music:** plays MP3 files from the SD card. Large buttons, title, volume and time, and a list of songs that marks the current one.
+- **Coloring:** pictures to print and color, built into the camera or on the SD card, in random order. 36 pages are included.
+- **Maze:** the camera makes up new mazes to print, again and again. Three levels shown as stars, and eight picture pairs such as dog and bone.
+
+A small symbol at the top left shows which app is open.
+
+### Look, sounds and language
+
 - Calm, child-friendly artwork for all screens, with the child's name if you like
 - Mascot and backgrounds in the colour of the camera: light blue, light green, pink, purple, dark gray or colourful
-- Own pictures for power on and power off, a rounder font, a calmer charging screen
-
-**Operation**
-- Main menu with 2, 3, 4 or 6 entries, in your order and with your labels
-- The selected entry has a blinking frame, or it is coloured and the others are gray
-- Choose which settings appear in the camera menu; all others get a fixed value
-- Simple photo mode: up = flash, left/right = zoom, clean display; a small yellow symbol appears while the flash is on
-- Simple view in "My pictures": only the counter and the battery, videos have a large, round play button
-- Symbol of the app at the top left in photo, video, music, "My pictures", coloring and the maze
-- Simple video mode with light, time and battery; expert mode adds slow motion, time lapse and named effects
-- Music display for children with title and large buttons, and a matching list of songs that marks the current one
-- Expert mode for photos: included or your own picture frames
-- Hold the back button to jump from the photo mode to the latest picture and back; a short press leads to the main menu
-- Automatic printing is only switched by holding the printer button, not by a short press
-- Plain messages when printing, without "Jarvis" and "Promt"
-- Mazes to print: the camera makes them up itself, with three levels and eight picture pairs such as dog and bone
-- "Print?" question after a photo when automatic printing is on
-
-**Content**
-- Own coloring pages, built into the camera or on the SD card, in random order. 36 pages are included
+- The selected entry in the menu has a blinking frame, or it is coloured and the others are gray
+- Own pictures for power on and power off, a rounder font, a calmer charging animation
 - Soft sounds or your own WAV/MP3 files; the menu music can be switched off
-- Camera language, clearer messages in English, German, French, Italian and Spanish, every text can be edited
+- Clearer messages in English, German, French, Italian and Spanish, every text can be edited
 
-**Safety**
+### Printing
+
+- "Print?" question after a photo when automatic printing is on
+- Automatic printing is only switched by holding the printer button, not by a short press
+- Plain messages without "Jarvis" and "Promt"
+
+### Safety
+
 - The preview is drawn from the finished firmware file
 - Files made with the builder can be opened again to continue
 - Settings > Version shows your own text and, below it, the original version
-
-![The mascot and the main menu in the six colours](docs/images/colours-en.png)
 
 ## Supported camera
 
@@ -84,9 +96,9 @@ If it no longer starts, you need a 3.3 V SPI programmer (for example CH341A) and
 
 ## Coloring pages
 
-- **Included:** 36 pages in the folder `coloring/`. The builder offers them as a ready `AUSMAL` folder for the SD card, or you select some to build them into the camera.
+- **Included:** 36 pages in the folder `coloring/`. The builder offers them as a ready `COLORS` folder for the SD card, or you select some to build them into the camera.
 - **In the camera:** about 45 pages fit. You can also remove all of them, then the camera only shows the SD card.
-- **On the SD card:** the camera shows all JPG files in the folder `AUSMAL`, whatever their names.
+- **On the SD card:** the camera shows all JPG files in the folder `COLORS`, whatever their names. Up to version 1.29 the folder was called `AUSMAL`; rename it on your card when you update.
 - **Your own:** best in landscape 16:9 with bold black lines on white, for example 1920 x 1080 with lines 12 to 15 px wide.
 
 The camera cannot read PNG files. "Create SD card package" in the builder converts your images. If you make the files yourself, use baseline JPEG, 4:2:0, 640 x 360.
@@ -101,7 +113,6 @@ Tested on a real camera: all functions up to version 1.27, except for the points
 
 Only checked in the preview and in simulations so far:
 - the simple picture view (1.21) and the smaller gap between flash and printer (1.23)
-- the redrawn small app symbols (1.28)
 - printed coloring pages without the app symbol (1.25)
 - the French, Italian and Spanish camera messages
 

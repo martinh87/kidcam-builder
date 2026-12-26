@@ -1,4 +1,4 @@
-# Coloring pages: any number of built-in pages, plus all JPG files of the folder AUSMAL on the SD card, optional shuffle.
+# Coloring pages: any number of built-in pages, plus all JPG files of the folder COLORS on the SD card, optional shuffle.
 # Replaces the code of an unreachable game window. Data addresses are run-time addresses (link address - 0x4002e00).
         .section .text
         .nodelay
@@ -173,7 +173,7 @@ hit:    l.addi  r3,r1,16
         l.sfnei r3,0
         l.bf    path
         l.addi  r2,r1,130
-path:   l.addi  r2,r2,-7             # write "AUSMAL/" in front of it
+path:   l.addi  r2,r2,-7             # write "COLORS/" in front of it
         l.movhi r5,hi(cfg-D)
         l.ori   r5,r5,lo(cfg-D)
         l.addi  r5,r5,16

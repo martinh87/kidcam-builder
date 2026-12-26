@@ -107,7 +107,8 @@
 
     // Coloring pages: own list, SD card folder and shuffle (tests/coloring.s), placed in an unreachable game window
     coloringCode: {
-      base: 0x556b0, config: 0x559a0, oldConfig: [0x55978], first: 0xd7e14ffc, maxPages: 140, folder: 'AUSMAL', maxFiles: 199,
+      base: 0x556b0, config: 0x559a0, oldConfig: [0x55978], first: 0xd7e14ffc, maxPages: 140, folder: 'COLORS', oldFolders: ['AUSMAL'], // the code needs exactly 6 letters; AUSMAL was used up to 1.29
+      maxFiles: 199,
       patch: [
         0x9c21ffec, 0xd4014800, 0xd4017004, 0xd4019008, 0x18600205, 0xa8632ba0, 0x85c30000, 0x18600209,
         0xa8639604, 0x8c830011, 0x9e400000, 0xbc440001, 0x0c000004, 0x9c600000, 0x0400004f, 0xaa4b0000,

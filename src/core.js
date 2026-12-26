@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.29';
+  K.version = '1.30';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -569,7 +569,7 @@
     const at = fw.u32(end - 12), nj = fw.u32(end - 8), nu = fw.u32(end - 4);
     if (!(at >= base && nj < 1e6 && nu < 1e6 && at + nj + nu <= end - TAIL)) no('MODIFIED');
     let project; try { project = JSON.parse(new TextDecoder().decode(fw.bytes.subarray(at, at + nj))); } catch { no('MODIFIED'); }
-    const pages = [], cc = p.coloringCode, name = (o) => String.fromCharCode(...fw.bytes.subarray(o + 16, o + 16 + cc.folder.length)) === cc.folder, coloring = fw.u32(p.coloringCode.base) !== p.coloringCode.first;
+    const pages = [], cc = p.coloringCode, name = (o) => [cc.folder, ...cc.oldFolders].includes(String.fromCharCode(...fw.bytes.subarray(o + 16, o + 16 + cc.folder.length))), coloring = fw.u32(p.coloringCode.base) !== p.coloringCode.first;
     const inside = (i) => { const o = base + fw.u32(base + i * 8), s = fw.u32(base + i * 8 + 4); return o >= base + count * 8 && s > 0 && s < 1e6 && o + s <= end; };
     let hint = false;
     if (coloring) {

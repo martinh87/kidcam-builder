@@ -439,7 +439,7 @@ function browse(fw, { files = [], ticks = 0, card = 4 } = {}) {
   const entry = (info) => { const f = files[pos]; for (let i = 0; i < 26; i++) s.m.set(info + i, 0); s.m.set(info + 12, f ? f.attr || 0x20 : 0); put(info + 13, f?.short || '', 13); put(info + 26, f ? f.name : '', 256); pos++; return 0; };
   s.results = {
     [TICKS]: [ticks],
-    [0x601955c]: (r) => { assert.strictEqual(str(r[5]), 'AUSMAL'); assert.strictEqual(str(r[6]), '*.*'); pos = 0; open++; return entry(r[4]); },
+    [0x601955c]: (r) => { assert.strictEqual(str(r[5]), 'COLORS'); assert.strictEqual(str(r[6]), '*.*'); pos = 0; open++; return entry(r[4]); },
     [0x60194b8]: (r) => entry(r[4]),
     [0x60193d8]: () => { open--; return 0; },
     [OPEN]: (r) => { assert.strictEqual(open, 0); assert.strictEqual(r[4], 1); opened.push(str(r[3])); return opened.length % 4; },
@@ -460,12 +460,19 @@ test('coloring pages: table, SD card and shuffle (simulated)', opt, () => {
   for (const ticks of [0, 1, 12345, 999999, 0x7fffffff]) for (const files of [0, 1, 18, 199]) {
     const r = browse(build, { files: jpgs(files), ticks }); assert.strictEqual(r.n, 40 + files);
     assert.strictEqual(new Set(r.seen.map(String)).size, r.n, 'every page exactly once');
-    assert.strictEqual(r.seen.filter(([src]) => src === 0).length, files); assert.ok(r.seen.every(([src, v]) => src === 0 ? /^AUSMAL\/\d{3}\.JPG$/.test(v) : ids.includes(v)));
+    assert.strictEqual(r.seen.filter(([src]) => src === 0).length, files); assert.ok(r.seen.every(([src, v]) => src === 0 ? /^COLORS\/\d{3}\.JPG$/.test(v) : ids.includes(v)));
   }
   assert.strictEqual(browse(build, { files: jpgs(5), card: 0 }).n, 40);
   const plainOrder = browse(K.build(orig, P, { coloring: { pages: set, shuffle: false } }), { ticks: 777, files: [
     { name: 'Mein schöner Elefant.jpg', short: 'MEINSC~1.JPG' }, { name: '._x.jpg' }, { name: 'bild.png' }, { name: 'ORDNER.JPG', attr: 0x10 }, { name: 'a.b.jpeg', short: 'AB~1.JPE' }, { name: 'ohne' }, { name: 'LOEWE.JPG' }, { name: 'versteckt.jpg', attr: 0x22 }] });
-  assert.deepStrictEqual(plainOrder.seen.map((s) => s[1]), [...ids, 'AUSMAL/MEINSC~1.JPG', 'AUSMAL/AB~1.JPE', 'AUSMAL/LOEWE.JPG']);
+  assert.deepStrictEqual(plainOrder.seen.map((s) => s[1]), [...ids, 'COLORS/MEINSC~1.JPG', 'COLORS/AB~1.JPE', 'COLORS/LOEWE.JPG']);
+});
+test('coloring pages: files made up to 1.29 with the folder AUSMAL can still be opened', opt, async () => {
+  const c = P.coloringCode, now = c.folder, options = { coloring: { pages: pageSet(3), shuffle: true }, project: {} }; let old;
+  try { c.folder = c.oldFolders[0]; old = K.build(orig, P, options); } finally { c.folder = now; }
+  const a = await K.open(old); assert.strictEqual(a.pages.length, 3);
+  const again = K.build(a.base, P, { ...options, coloring: { pages: a.pages, shuffle: true } });
+  assert.strictEqual(String.fromCharCode(...again.slice(c.config + 16, c.config + 24)), 'COLORS\0\0');
 });
 test('coloring pages: only the SD card, with a hint page (simulated)', opt, async () => {
   const hint = pageSet(1), build = K.build(orig, P, { coloring: { pages: hint, shuffle: true, hint: true }, project: {} }), id = new K.Firmware(build, P).u32(P.coloringCode.config + 40);
