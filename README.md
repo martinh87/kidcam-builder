@@ -121,7 +121,7 @@ Everything runs on your device. A file made with the builder contains your setti
 
 ## Status
 
-Tested on a real camera: all functions up to version 1.32. The four new designs of version 1.33 are only checked in the preview so far.
+Tested on a real camera: all functions up to version 1.32. New in version 1.34 and so far only checked in the preview and with tests: the four additional designs and five entries in the main menu.
 
 Not yet checked by native speakers: the French, Italian and Spanish camera messages.
 

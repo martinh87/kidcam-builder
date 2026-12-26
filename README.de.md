@@ -121,7 +121,7 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32. Die vier neuen Designs aus Version 1.33 sind bisher nur in der Vorschau geprüft.
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32. Neu in Version 1.34 und bisher nur in der Vorschau und mit Tests geprüft: die vier weiteren Designs und fünf Einträge im Hauptmenü.
 
 Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 
