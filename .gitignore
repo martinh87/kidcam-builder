@@ -1,0 +1,10 @@
+# Never commit manufacturer firmware
+*.bin
+*.BIN
+*.Bin
+*.zip
+firmware/
+dumps/
+
+node_modules/
+.DS_Store
