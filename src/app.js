@@ -58,7 +58,7 @@
   const canvas = h('canvas', { width: 320, height: 240, role: 'img' }), ctx = canvas.getContext('2d', { willReadFrequently: true });
   const paint = (w, hh, f) => { const c = h('canvas', { width: w, height: hh }), x = c.getContext('2d', { willReadFrequently: true }); f(x); return x; };
   const original = () => ({
-    themed: false, color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, askPrint: false, quickView: false, settingsPages: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
+    themed: false, color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, askPrint: false, quickView: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
     settings: [...P.settings.keys], defaults: Object.fromEntries(Object.entries(P.defaults).map(([k, d]) => [k, d.added ? 9 : base.getDefault(k)])), texts: {}, fixUmlauts: false, simplePhotoMode: false, font: false, blink: P.blink.original, chargeStep: P.chargeStep.original, coloring: null, images: {},
   });
   // a custom file with own coloring pages no longer contains the original ones
@@ -89,7 +89,7 @@
   const samplesOf = (k) => (S.sounds[k] === 'soft' ? K.sounds[k](base.soundFormat(P.sounds[k]).rate) : S.sounds[k] === 'own' ? S.ownSounds[k] : null);
   const calm = () => Object.assign(original(), {
     themed: true, menu: ['photo', 'gallery', 'coloring', 'settings'], menuChanged: true, menuColored: false, fixUmlauts: true, simplePhotoMode: true, font: true, blink: 800, chargeStep: 2, coloring: custom?.coloring ? { keep: [], own: customPages(), shuffle: true } : { keep: originalPages(), own: [], shuffle: true }, texts: Object.fromEntries(Object.entries(MESSAGES).map(([lang, list]) => [lang, { ...list }])),
-    askPrint: true, quickView: true, settingsPages: true, printHold: true, plainPrintMessages: true, simplePictures: true, appIcons: true, simpleVideo: true, simpleMusic: true, sounds: { shutter: 'soft', start: 'soft', off: 'soft', click: 'soft', music: 'none' },
+    askPrint: true, quickView: true, printHold: true, plainPrintMessages: true, simplePictures: true, appIcons: true, simpleVideo: true, simpleMusic: true, sounds: { shutter: 'soft', start: 'soft', off: 'soft', click: 'soft', music: 'none' },
     settings: ['volume', 'brightness', 'density', 'timer', 'dateStamp', 'clock', 'autoOff', 'printMode', 'askPrint', 'version'],
     defaults: { ...original().defaults, language: ui === 'de' ? 3 : 0, flash: 8, volume: 0x9b, brightness: 0x9d, dateStamp: 9, autoOff: 0x21 },
   });
@@ -143,7 +143,8 @@
     for (const [id, j] of Object.entries(S.images)) if (!S.coloring || id < P.coloring.first || id >= P.coloring.first + P.coloring.count) o.images[id] = j;
     if (S.askPrint) o.askPrint = true;
     if (S.quickView) o.quickView = true;
-    for (const k of ['settingsPages', 'startInPhotoMode']) if (S[k]) o[k] = true;
+    if (S.startInPhotoMode) o.startInPhotoMode = true;
+    o.settingsPages = true; // no switch: the two buttons have no other use there
     if (S.printHold) o.printHold = true;
     if (S.plainPrintMessages) o.plainPrintMessages = true;
     if (S.simplePictures) { o.simplePictures = true; o.icons[P.pictures.play.icon] = symbol('mark', 0, ['appVideo', 'white'], 60); }
@@ -304,7 +305,6 @@
       h('h3', {}, L('Im Menü, mit Startwert', 'In the menu, with start value')), h('ul', { className: 'list settings' }, shown.map((k, i) => line(k, i, true))),
       hidden.length > 0 && [h('h3', {}, L('Nicht im Menü, fester Wert', 'Not in the menu, fixed value')), h('ul', { className: 'list settings' }, hidden.map((k) => line(k, -1, false)))],
       noClock && h('p', { className: 'warn', role: 'status' }, L('Ohne „Uhrzeit“ im Menü lässt sich das Datum auf der Kamera nicht stellen. Auf den Bildern kann dann ein falsches Datum stehen.', 'Without "Clock" in the menu the date cannot be set on the camera. Pictures may then show a wrong date.')),
-      toggle('settingsPages', L('Mit links und rechts blättern', 'Turn pages with left and right'), 'settings', L('Die Tasten ◀ und ▶ zeigen die vorige und die nächste Seite.', 'The buttons ◀ and ▶ show the previous and the next page.'), L('Hoch und runter wählen weiterhin einen einzelnen Eintrag. Nach der letzten Seite kommt wieder die erste.', 'Up and down still select a single entry. The last page is followed by the first.')),
       S.themed && field(L('Überschrift der Einstellungen', 'Settings title'), word('settings'), setWord('settings'), 24),
       field(L('Angezeigte Version', 'Version shown'), S.versionText || K.versionLabel, (v) => { v = v.replace(/[^\x20-\x7e]/g, '').trim(); S.versionText = v === K.versionLabel ? '' : v; }, P.versionWindow.maxLength, L(`Steht unter „Version“ in der ersten Zeile, darunter bleibt ${P.id}. Keine Umlaute möglich.`, `First line under "Version", ${P.id} stays below it. Plain letters only.`))];
   }
@@ -466,7 +466,7 @@
       gallery: [back(L('zurück zur Kamera', 'back to the camera'))],
       video: S.simpleVideo && [[up, L('Licht an und aus', 'light on and off')], ...(S.videoExpert ? [[down, L('Zeitlupe, Zeitraffer, normal', 'slow motion, time lapse, normal')], [side, L('Effekt wählen', 'select an effect')]] : [])],
       music: S.simpleMusic && [['OK', L('Pause und weiter', 'pause and play')], [side, L('anderes Lied', 'other song')], [`${up} ${down}`, L('lauter und leiser', 'louder and quieter')], [L('Menü', 'Menu'), L('Liederliste', 'list of songs')]],
-      settings: S.settingsPages && [[`${up} ${down}`, L('Eintrag wählen', 'select an entry')], [side, L('eine Seite zurück oder weiter', 'previous or next page')]],
+      settings: [[`${up} ${down}`, L('Eintrag wählen', 'select an entry')], [side, L('eine Seite zurück oder weiter', 'previous or next page')]],
       maze: [['OK', L('drucken, auch mit der Druckertaste', 'print, also with the printer button')], [side, L('anderes Labyrinth', 'other maze')], [up, L('schwerer', 'harder')], [down, L('leichter', 'easier')]],
     }[area];
   }

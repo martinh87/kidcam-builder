@@ -39,7 +39,7 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 
 Ein kleines Symbol oben links zeigt, welche App offen ist.
 
-Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Hauptmenü. In den Einstellungen kann man mit den Tasten links und rechts blättern.
+Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Hauptmenü. In den Einstellungen blättert man mit den Tasten links und rechts.
 
 ### Aussehen, Töne und Sprache
 

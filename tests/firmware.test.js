@@ -145,7 +145,7 @@ test('settings: left and right turn the page (camera code, simulated)', opt, () 
     assert.deepStrictEqual(found, []);
   }
   for (const more of [{}, { quickView: true, askPrint: true, printHold: true, startInPhotoMode: true, simpleMusic: true, simpleVideo: 'expert', mainMenu: ['photo', 'gallery', 'coloring', 'settings', 'maze', 'music'] }]) {
-    const fw = K.build(orig, P, { settingsPages: true, ...more }), v = new K.Firmware(fw, P), old = base.messages(q.window, q.end), now = v.messages(q.window, q.end), key = (k) => now.find(([m]) => m === k)[1];
+    const fw = K.build(orig, P, { settingsPages: true, fixUmlauts: true, ...more }), v = new K.Firmware(fw, P), old = base.messages(q.window, q.end), now = v.messages(q.window, q.end), key = (k) => now.find(([m]) => m === k)[1];
     assert.deepStrictEqual(now.slice(0, 8).map((r) => r.slice(0, 2)), old.map((r) => r.slice(0, 2))); assert.deepStrictEqual(now.slice(8).map(([k]) => k), [0x16, 0x17]);
     // the list of the camera: 252 entries per page, 348 number of entries, 352 selected entry
     const press = (k, count, at, state = 0, args = 1) => {
@@ -158,6 +158,7 @@ test('settings: left and right turn the page (camera code, simulated)', opt, () 
     }
     for (const k of [0x16, 0x17]) { assert.strictEqual(press(k, 12, 0, 1), 0); assert.strictEqual(press(k, 12, 0, 2), 0); assert.strictEqual(press(k, 12, 0, 0, 0), 0); } // one page per press
   }
+  assert.deepStrictEqual(K.build(orig, P, { settingsPages: true }), orig); // nothing else changed: stays the original file
   const same = new K.Firmware(K.build(orig, P, { quickView: true }), P); assert.strictEqual(same.u32(q.window), base.u32(q.window)); assert.strictEqual(same.u32(q.base), q.first);
 });
 test('start in the photo mode: only the first task changes, the USB start stays (camera code, simulated)', opt, () => {

@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.31';
+  K.version = '1.32';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -646,7 +646,7 @@
    * Builds a firmware. Without options the result is identical to the original.
    * options: { mainMenu, images: {id: Uint8Array}, settings, defaults, texts: {lang: {id: text}}, colors, icons: {id: palette indices},
    *            coloring: { pages: [Uint8Array], shuffle, hint }, font, blink, steadyMenu, simplePhotoMode, lightSettings,
-   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages, startInPhotoMode, printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
+   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages (only used if anything else changes), startInPhotoMode, printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
    */
   K.build = (original, profile, options = {}) => {
     const o = options, fw = new Firmware(original, profile, o.project ? TAIL + 12 : 0);
@@ -656,7 +656,6 @@
     if (o.coloring) fw.setColoring(o.coloring.pages, o.coloring.shuffle, o.coloring.hint);
     if (o.askPrint) fw.askPrint();
     if (o.quickView) fw.quickView();
-    if (o.settingsPages) fw.settingsPages();
     if (o.startInPhotoMode) fw.startInPhotoMode();
     if (o.printHold) fw.printHold();
     if (o.plainPrintMessages) fw.plainPrintMessages();
@@ -684,6 +683,7 @@
     if (o.version) fw.setVersion(o.version);
     const same = fw.bytes.every((b, i) => b === original[i]);
     if (!same) {
+      if (o.settingsPages) fw.settingsPages();
       if (!o.version && o.defaultVersion) fw.setVersion(o.defaultVersion);
       if (o.project) addProject(fw, original, o.project);
       // The camera installs a file only if its timestamp (or checksum) differs from the installed one.

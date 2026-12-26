@@ -39,7 +39,7 @@ Many functions can be switched off or on one by one, so the camera can grow with
 
 A small symbol at the top left shows which app is open.
 
-If you like, the camera starts right in the photo mode after the start picture instead of the main menu. In the settings, the left and right buttons can turn the pages.
+If you like, the camera starts right in the photo mode after the start picture instead of the main menu. In the settings, the left and right buttons turn the pages.
 
 ### Look, sounds and language
 
