@@ -595,7 +595,8 @@
       h('h2', {}, L('Firmware öffnen', 'Open a firmware')),
       h('p', { className: 'hint' }, L('Unterstützt wird im Moment nur ', 'Currently supported: '), K.profiles.map((p) => `${p.fileName} (${p.id})`).join(', '), L('. Die Datei bleibt auf deinem Gerät.', '. The file stays on your device.')),
       h('p', { className: 'hint' }, L('Du kannst auch eine Firmware öffnen, die du hier erstellt hast, und daran weiterarbeiten.', 'You can also open a firmware made here and continue with it.')),
-      message && h('p', { className: 'error', role: 'alert' }, message), f, h('button', { className: 'primary', type: 'button', onclick: () => f.click() }, L('Datei auswählen', 'Choose file'))));
+      message && h('p', { className: 'error', role: 'alert' }, message), f, h('button', { className: 'primary', type: 'button', onclick: () => f.click() }, L('Datei auswählen', 'Choose file'))),
+      h('p', { className: 'hint' }, L('Für Größere gibt es ', 'For older kids and adults there is '), h('a', { href: 'https://martinh87.github.io/kidcam-pro/' }, 'KidCam Pro'), L(' mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs.', ' with all photo, video and music functions and three designs of its own.')));
   }
   async function load(file) {
     if (!file) return;

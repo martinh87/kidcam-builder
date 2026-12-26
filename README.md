@@ -64,6 +64,10 @@ If you like, the camera starts right in the photo mode after the start picture i
 - Files made with the builder can be opened again to continue
 - Settings > Version shows your own text and, below it, the original version
 
+### For older kids and adults: KidCam Pro
+
+[KidCam Pro](https://martinh87.github.io/kidcam-pro/) is a separate project for the same camera, with all photo, video and music functions and three designs of its own.
+
 ## Supported camera
 
 | File | Version shown on the camera |

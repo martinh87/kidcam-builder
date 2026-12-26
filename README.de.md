@@ -64,6 +64,10 @@ Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Ha
 - Dateien aus dem Builder lassen sich wieder öffnen und weiterbearbeiten
 - Unter Einstellungen > Version steht dein eigener Text und darunter die Originalversion
 
+### Für Größere: KidCam Pro
+
+[KidCam Pro](https://martinh87.github.io/kidcam-pro/) ist ein eigenes Projekt für dieselbe Kamera, mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs.
+
 ## Unterstützte Kamera
 
 | Datei | Angezeigte Version |
