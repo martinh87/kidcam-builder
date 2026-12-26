@@ -5,6 +5,8 @@
 Turns a kids' thermal print camera into a friendly, simple camera for children. You decide how much it can do: only the basics, or expert modes with effects, picture frames and more.
 You open your firmware file in the browser, change what you like and download a new file. Nothing is uploaded, nothing has to be installed.
 
+**[Open the KidCam Firmware Builder](https://martinh87.github.io/kidcam-builder/)**
+
 ![Four camera screens: power on, main menu, settings and power off](docs/images/screens-en.png)
 
 > [!WARNING]
@@ -82,7 +84,7 @@ Files are recognised by their SHA-256 checksum. Everything unknown is refused, t
 
 ### 1. Make the file
 
-1. Download this repository (Code > Download ZIP), unpack it and open `index.html` in a browser.
+1. Open the [builder](https://martinh87.github.io/kidcam-builder/). To use it without internet, download this repository (Code > Download ZIP), unpack it and open `index.html` in a browser.
 2. Open your `H10.bin`. Choose an area on the left or click an app in the preview, and change what you like. The search field finds every setting.
 3. Click "Finish" and download the new `H10.bin`.
 

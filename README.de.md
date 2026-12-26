@@ -5,6 +5,8 @@
 Macht aus einer Kinder-Sofortbildkamera mit Thermodruck eine freundliche, einfache Kamera für Kinder. Du entscheidest, wie viel sie kann: nur das Nötigste oder Expertenmodi mit Effekten, Bilderrahmen und mehr.
 Du öffnest deine Firmware-Datei im Browser, änderst, was du möchtest, und lädst eine neue Datei herunter. Nichts wird hochgeladen, nichts muss installiert werden.
 
+**[KidCam Firmware Builder öffnen](https://martinh87.github.io/kidcam-builder/)**
+
 ![Vier Bildschirme der Kamera: Einschalten, Hauptmenü, Einstellungen und Ausschalten](docs/images/screens-de.png)
 
 > [!WARNING]
@@ -82,7 +84,7 @@ Der Builder erkennt Dateien an ihrer SHA-256-Prüfsumme. Alles Unbekannte lehnt 
 
 ### 1. Datei erstellen
 
-1. Dieses Repository herunterladen (Code > Download ZIP), entpacken und `index.html` im Browser öffnen.
+1. Den [Builder](https://martinh87.github.io/kidcam-builder/) öffnen. Ohne Internet geht es auch: dieses Repository herunterladen (Code > Download ZIP), entpacken und `index.html` im Browser öffnen.
 2. Deine `H10.bin` öffnen. Links einen Bereich wählen oder in der Vorschau auf eine App klicken und ändern, was du möchtest. Das Suchfeld findet jede Einstellung.
 3. Auf „Fertigstellen“ klicken und die neue `H10.bin` herunterladen.
 
