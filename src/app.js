@@ -58,7 +58,7 @@
   const canvas = h('canvas', { width: 320, height: 240, role: 'img' }), ctx = canvas.getContext('2d', { willReadFrequently: true });
   const paint = (w, hh, f) => { const c = h('canvas', { width: w, height: hh }), x = c.getContext('2d', { willReadFrequently: true }); f(x); return x; };
   const original = () => ({
-    themed: false, color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, askPrint: false, quickView: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
+    themed: false, design: 'calm', color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, askPrint: false, quickView: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
     settings: [...P.settings.keys], defaults: Object.fromEntries(Object.entries(P.defaults).map(([k, d]) => [k, d.added ? 9 : base.getDefault(k)])), texts: {}, fixUmlauts: false, simplePhotoMode: false, font: false, blink: P.blink.original, chargeStep: P.chargeStep.original, coloring: null, images: {},
   });
   // a custom file with own coloring pages no longer contains the original ones
@@ -260,6 +260,15 @@
 
   // --- colour of the camera
   const COLOR_NAMES = { classic: ['Bunt', 'Colourful'], blue: ['Hellblau', 'Light blue'], green: ['Hellgrün', 'Light green'], pink: ['Rosa', 'Pink'], purple: ['Violett', 'Purple'], gray: ['Dunkelgrau', 'Dark gray'] };
+  // --- design: buttons with a small picture of the main menu
+  const DESIGN_NAMES = { calm: ['Ruhig', 'Calm'], animals: ['Tierbande', 'Animal friends'], monsters: ['Klecks-Monster', 'Blob monsters'], paper: ['Bastelpapier', 'Paper craft'], pixel: ['Pixel-Spiel', 'Pixel game'] };
+  const thumbs = {};
+  function designRow() {
+    const four = ['photo', 'gallery', 'coloring', 'settings'], words = CAPTIONS[ui === 'de' ? 3 : 0];
+    const thumb = (d) => { const k = `${d} ${S.color} ${ui}`; if (!thumbs[k]) { K.theme.use({ design: d, color: S.color }); thumbs[k] = paint(320, 240, (x) => K.theme.menu(x, four, words, 0)).canvas.toDataURL(); K.theme.use(S); } return thumbs[k]; };
+    return h('div', { className: 'set', 'data-title': 'Design' }, h('h3', {}, 'Design'), h('p', {}, L('So sehen Menü, Startbild und die anderen Bildschirme aus. In die Kamera kommt nur das ausgewählte Design.', 'The look of the menu, the start picture and the other screens. Only the selected design gets into the camera.')),
+      h('div', { className: 'designs', role: 'group', 'aria-label': 'Design' }, Object.entries(DESIGN_NAMES).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(S.design === k), onclick: () => { S.design = k; if (preview !== 'boot') preview = 'menu'; changed(); } }, h('img', { src: thumb(k), alt: '', width: 320, height: 240 }), L(...n)))));
+  }
   function colorRow() {
     return h('div', { className: 'set', 'data-title': L('Farbe der Kamera', 'Colour of the camera') }, h('h3', {}, L('Farbe der Kamera', 'Colour of the camera')), h('p', {}, L('Die Figur und die Hintergründe passen sich an. Die Menüfelder behalten ihre Farben.', 'The mascot and the backgrounds follow it. The menu buttons keep their colours.')),
       h('div', { className: 'row', role: 'group', 'aria-label': L('Farbe der Kamera', 'Colour of the camera') }, Object.entries(K.theme.cameraColors).map(([k, c]) => h('button', { type: 'button', className: 'swatch', 'aria-pressed': String(S.color === k), onclick: () => { S.color = k; if (preview !== 'boot') preview = 'menu'; changed(); } }, h('span', { style: k === 'classic' ? 'background:conic-gradient(#cc8570 25%,#6694ad 0 50%,#998fad 0 75%,#80a178 0)' : `background:${c}` }), L(...COLOR_NAMES[k])))));
@@ -343,7 +352,7 @@
   const icons = {};
   function appIcon(k) {
     if (GLYPHS[k]) return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 34 34"><rect x="-5" y="-5" width="34" height="34" rx="8.5" fill="#737d87"/><path d="${GLYPHS[k]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}`;
-    return icons[k] ??= paint(32, 32, (x) => K.theme.icon(x, 'app', k)).canvas.toDataURL();
+    return icons[`${S.design} ${k}`] ??= paint(32, 32, (x) => K.theme.icon(x, 'app', k)).canvas.toDataURL();
   }
   const inMenu = (k) => S.menu.includes(k);
   const AREAS = {
@@ -382,6 +391,7 @@
     return [
       h('div', { className: 'set', 'data-title': L('Vorlage', 'Template') }, h('h3', {}, L('Vorlage', 'Template')), h('p', {}, L('Setzt alle Bereiche auf einmal. Danach kannst du jede Einzelheit ändern.', 'Sets all areas at once. You can change every detail afterwards.')),
         h('div', { className: 'row' }, h('button', { type: 'button', onclick: () => useTemplate(calm) }, L('Ruhiges Kinder-Design', 'Calm kids theme')), !custom && h('button', { type: 'button', onclick: () => useTemplate(original) }, L('Wie im Original', 'As in the original')))),
+      S.themed && designRow(),
       S.themed && colorRow(),
       toggle('font', L('Runde Schrift', 'Round font'), 'settings', L('Freundlichere Buchstaben in allen Texten (Poppins).', 'Friendlier letters in all texts (Poppins).'))];
   }

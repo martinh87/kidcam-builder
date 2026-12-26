@@ -40,6 +40,7 @@ h3 { font-size: 1rem; margin: 12px 0 4px; } details { border-top: 1px solid var(
 .lang { display: flex; flex: none; } .lang button { border-radius: 0; } .lang button:first-child { border-radius: 9px 0 0 9px; } .lang button:last-child { border-radius: 0 9px 9px 0; border-left: 0; }
 #version { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--soft); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; vertical-align: middle; white-space: nowrap; }
 @media (max-width: 480px) { h1 { font-size: 1.1rem; } .lang button { padding: 8px 9px; } }
+.designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 10px; margin-top: 10px; } .designs button { display: grid; gap: 6px; padding: 7px 7px 8px; } .designs img { width: 100%; height: auto; border-radius: 6px; display: block; }
 .swatch { display: flex; align-items: center; gap: 8px; } .swatch span { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #b9b09f; }
 /* areas on the left, one area in the middle, preview on the right */
 .layout { display: grid; gap: 16px; align-items: start; grid-template-columns: 220px minmax(0, 1fr) 370px; }

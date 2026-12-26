@@ -17,9 +17,9 @@
     purple: { swatch: '#c6b3e6', body: '#c6b3e6', cheek: '#eeb0c0', rim: true, bg: '#d0bfee', strip: '#b49fe0', panel: '#e9e0f8', rule: '#d0bfee' },
     gray: { swatch: '#5f6771', body: '#69727d', cheek: '#f0b3a2', rim: true, bg: '#b9c0c8', strip: '#98a1ab', panel: '#e0e4e8', rule: '#b9c0c8' },
   };
-  let look, BG;
+  let look, BG, design;
   /** Selects the colours for the drawing functions below. Unknown names (files of a newer builder) fall back to the standard look. */
-  const use = ({ color: c } = {}) => { look = { ...SAME, ...COLORS[Object.hasOwn(COLORS, c) ? c : 'classic'] }; BG = look.bg; };
+  const use = ({ color: c, design: d } = {}) => { design = K.designs && Object.hasOwn(K.designs, d) ? K.designs[d] : null; look = { ...SAME, ...COLORS[Object.hasOwn(COLORS, c) ? c : 'classic'], ...design?.look }; BG = look.bg; if (design) K.useDesignColor(c); };
   use();
   const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
   const dot = (x, a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
@@ -241,4 +241,7 @@
       ink: [69, 79, 92], accent: rgb(look.accent), cream: [246, 241, 230], sage: [128, 161, 120], coral: [196, 96, 76], gray: [154, 161, 168], inkSoft: [112, 121, 132], inkLight: [196, 200, 205], sun: [255, 208, 48], pink: rgb(MUSIC), blush: [246, 227, 236],
       appPhoto: rgb(look.strong.photo), appVideo: rgb(look.strong.video), appGallery: rgb(look.strong.gallery), appColoring: rgb(look.strong.coloring), appMaze: rgb(look.strong.maze) }; },
   };
+  // The other designs (designs.js) draw these screens themselves; symbols, charging and music display are the same everywhere.
+  for (const k of ['menu', 'boot', 'shutdown', 'lowBattery', 'usb', 'webcam', 'cardHint', 'settingsLight']) { const calm = K.theme[k]; K.theme[k] = (...a) => (design ? design[k] : calm)(...a); }
+  const calmTiles = K.theme.menuTiles; K.theme.menuTiles = (n) => (design ? design.tiles : calmTiles)(n);
 })(globalThis.KidCam = globalThis.KidCam || {});
