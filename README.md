@@ -113,14 +113,14 @@ Everything runs on your device. A file made with the builder contains your setti
 
 ## Status
 
-Tested on a real camera: all functions up to version 1.28, except for the points below.
+Tested on a real camera: all functions up to version 1.31, except for the points below.
 
 Only checked in the preview and in simulations so far:
 - the simple picture view (1.21) and the smaller gap between flash and printer (1.23)
 - printed coloring pages without the app symbol (1.25)
 - the French, Italian and Spanish camera messages
-- the new place of the app symbols in the corner and the folder `COLORS` (1.30)
-- starting in the photo mode and turning the pages of the settings (1.31)
+- the folder `COLORS` (1.30)
+- turning the pages of the settings with left and right (1.31)
 
 ## Development
 
