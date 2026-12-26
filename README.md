@@ -28,6 +28,8 @@ Many functions can be switched off or on one by one, so the camera can grow with
 
 ### The apps
 
+![Eight screens: photo with picture frame, my pictures, video, music, list of songs, coloring, maze and main menu](docs/images/apps-en.png)
+
 - **Photo:** clean display, flash and zoom on the arrow buttons. In expert mode, picture frames in the live view, in the photo and on the print, included or your own.
 - **My pictures:** only counter and battery, videos have a large, round play button. Hold the back button to jump from the photo mode to the latest picture and back.
 - **Video:** simple display with light, time and battery. In expert mode, slow motion, time lapse and effects with their names.
@@ -109,14 +111,13 @@ Everything runs on your device. A file made with the builder contains your setti
 
 ## Status
 
-Tested on a real camera: all functions up to version 1.27, except for the points below.
+Tested on a real camera: all functions up to version 1.28, except for the points below.
 
 Only checked in the preview and in simulations so far:
 - the simple picture view (1.21) and the smaller gap between flash and printer (1.23)
 - printed coloring pages without the app symbol (1.25)
 - the French, Italian and Spanish camera messages
-
-Version 1.29 only changes the page of the builder. It makes the same firmware as 1.28, apart from the version number.
+- the new place of the app symbols in the corner and the folder `COLORS` (1.30)
 
 ## Development
 

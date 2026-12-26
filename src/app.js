@@ -146,7 +146,7 @@
     if (S.printHold) o.printHold = true;
     if (S.plainPrintMessages) o.plainPrintMessages = true;
     if (S.simplePictures) { o.simplePictures = true; o.icons[P.pictures.play.icon] = symbol('mark', 0, ['appVideo', 'white'], 60); }
-    if (S.appIcons) { o.appSymbols = true; for (const [k, id] of Object.entries(P.apps.icons)) if (k !== 'maze' || (S.menuChanged && S.menu.includes(k))) o.icons[id] = symbol('app', k, [P.apps.colors[k], 'white']); }
+    if (S.appIcons) { o.appSymbols = true; for (const [k, id] of Object.entries(P.apps.icons)) if (k !== 'maze' || (S.menuChanged && S.menu.includes(k))) o.icons[id] = symbol('corner', k, [P.apps.colors[k], 'white'], ...P.icons.sizes[id]); }
     o.sounds = {}; for (const k of Object.keys(P.sounds)) { const x = samplesOf(k); if (x) o.sounds[P.sounds[k]] = x; }
     if (S.sounds.music === 'none') o.menuMusic = false;
     if (S.versionText) o.version = S.versionText; else o.defaultVersion = K.versionLabel;
@@ -159,7 +159,7 @@
 
   // --- preview: always rendered from the finished firmware
   const jpegUrl = (b) => URL.createObjectURL(new Blob([b], { type: 'image/jpeg' }));
-  async function drawJpeg(bytes, w = 320, hh = 240) { ctx.drawImage(await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' })), 0, 0, w, hh); }
+  async function drawJpeg(bytes, w = 320, hh = 240, y = 0) { ctx.drawImage(await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' })), 0, y, w, hh); }
   function drawText(fw, codes, x, y, color, right) {
     const g = codes.map((c) => fw.glyph(c)); if (right) x -= g.reduce((s, q) => s + q.width, 0);
     ctx.fillStyle = `rgb(${color})`;
@@ -200,7 +200,7 @@
     canvas.setAttribute('aria-label', `${L('Vorschau', 'Preview')}: ${preview}`);
     if (preview === 'boot') await drawJpeg(fw.resourceBytes(P.res.boot));
     else if (preview === 'shutdown') await drawJpeg(fw.resourceBytes(P.res.shutdown));
-    else if (preview === 'coloring') { const c = P.coloringCode, id = S.coloring ? fw.u32(c.config + 40 + (page % Math.max(1, S.coloring.keep.length + S.coloring.own.length)) * 4) : P.coloring.first + page % P.coloring.count; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 240); await drawJpeg(fw.resourceBytes(id), 320, 240); drawWindow(fw, { descriptor: P.apps.coloring.descriptor, entry: 40, entries: 8 }, { 0: 0 }, {}); }
+    else if (preview === 'coloring') { const jpeg = S.coloring ? fw.coloringPage(page % Math.max(1, S.coloring.keep.length + S.coloring.own.length)) : fw.resourceBytes(P.coloring.first + page % P.coloring.count); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 240); await drawJpeg(jpeg, 320, 180, 30); drawWindow(fw, { descriptor: P.apps.coloring.descriptor, entry: 40, entries: 8 }, { 0: 0 }, {}); }
     else if (preview === 'maze') drawMaze(fw);
     else if (preview === 'usb' || preview === 'lowBattery') await drawJpeg(fw.resourceBytes(P.res[preview]));
     else if (preview === 'charge') {
@@ -221,8 +221,8 @@
         if (t) { ctx.fillStyle = '#fff'; ctx.font = '15px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(t, x + 4, y + 18); }
         if (id >= 11 && id <= 18) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(w, hh); ctx.stroke(); }
       }
-    } else if (preview === 'gallery') { // a photo, then a video
-      K.theme.scene(ctx);
+    } else if (preview === 'gallery') { // a photo, then a video; 16:9 like on the camera
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 240); ctx.drawImage(paint(320, 240, (x) => K.theme.scene(x)).canvas, 0, 30, 320, 180);
       drawWindow(fw, P.pictures, { 0: 0, 1: 0x13, 10: 0x07, ...(page % 2 && { [P.pictures.play.id]: 0 }) }, { 4: page % 2 ? '0004/0012' : '0003/0012' });
     } else if (preview === 'video') {
       K.theme.scene(ctx); const n = steps() ? page % 9 : 0, v = P.video, text = (id) => fw.text(lang === 1 ? 0 : lang, id), icons = { 0: 0, 1: 0x13, 3: 0x16, 4: 0x11, 11: 0x07, 21: P.icons.flashOn }, texts = { 5: '00:12' };

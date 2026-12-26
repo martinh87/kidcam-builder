@@ -28,6 +28,8 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 
 ### Die Apps
 
+![Acht Bildschirme: Foto mit Bilderrahmen, Meine Bilder, Video, Musik, Liederliste, Ausmalen, Labyrinth und Hauptmenü](docs/images/apps-de.png)
+
 - **Foto:** aufgeräumtes Display, Blitz und Zoom auf den Richtungstasten. Im Expertenmodus Bilderrahmen im Live-Bild, im Foto und auf dem Ausdruck, mitgeliefert oder eigene.
 - **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück.
 - **Video:** einfache Ansicht mit Licht, Zeit und Akku. Im Expertenmodus Zeitlupe, Zeitraffer und Effekte mit Namen.
@@ -109,14 +111,13 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.27, außer den folgenden Punkten.
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.28, außer den folgenden Punkten.
 
 Bisher nur in Vorschau und Simulation geprüft:
 - die einfache Bildansicht (1.21) und der kleinere Abstand zwischen Blitz und Drucker (1.23)
 - ausgedruckte Ausmalbilder ohne das App-Symbol (1.25)
 - die französischen, italienischen und spanischen Meldungen
-
-Version 1.29 ändert nur die Seite des Builders. Sie erzeugt bis auf die Versionsnummer dieselbe Firmware wie 1.28.
+- die App-Symbole direkt in der Ecke und der Ordner `COLORS` (1.30)
 
 ## Lizenz und Herkunft
 

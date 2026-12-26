@@ -82,6 +82,12 @@
       return { offset: base + this.u32(base + i * 8), size: this.u32(base + i * 8 + 4) };
     }
     resourceBytes(i) { const r = this.resource(i); return this.bytes.slice(r.offset, r.offset + r.size); }
+    /** The n-th coloring page of the own list; its number can be higher than those of the original resources. */
+    coloringPage(n) {
+      const { base } = this.p.resources, c = this.p.coloringCode.config, id = this.u32(c + 40 + n * 4), at = base + this.u32(base + id * 8);
+      if (!(n >= 0 && n < this.u32(c))) fail(`Unknown coloring page ${n}`);
+      return this.bytes.slice(at, at + this.u32(base + id * 8 + 4));
+    }
     /** Images larger than the slot of the original image move to the unused end of the resource area. */
     replaceImage(i, jpeg) {
       const r = this.resource(i), info = K.jpegInfo(jpeg), old = K.jpegInfo(this.resourceBytes(i));
@@ -280,9 +286,9 @@
     /** Symbol of the app at the top left of every window, after the simple views */
     appSymbols() {
       const a = this.p.apps, find = (o, id) => { for (let k = 1; this.u32(o + k * a.entry); k++) if (this.u16(o + k * a.entry + 4) === id) return o + k * a.entry; return fail('Layout: symbol not found'); };
-      for (const [k, o] of Object.entries(a.windows)) this.placeElement(find(o, 0), { icon: a.icons[k] });
+      for (const [k, o] of Object.entries(a.windows)) this.placeElement(find(o, 0), { ...a.place, icon: a.icons[k] });
       const c = a.coloring, at = find(c.descriptor, c.unused), from = find(a.windows.photo, 0);
-      this.bytes.copyWithin(at, from, from + a.entry); this.placeElement(at, { icon: a.icons.coloring });
+      this.bytes.copyWithin(at, from, from + a.entry); this.placeElement(at, { ...a.place, icon: a.icons.coloring });
       const m = a.maze, w = this.p.maze && this.p.maze.levels + this.p.maze.window, flash = 0x6000000;
       if (!w || this.u32(w) !== flash + c.descriptor) return; // no mazes in the menu
       if (this.u32(m.descriptor) !== m.first) fail('Maze: unexpected code');

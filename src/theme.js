@@ -196,6 +196,10 @@
       x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 64, 64); x.fillStyle = INK;
       if (kind === 'none') return;
       if (kind === 'play') { x.fillStyle = MUSIC; dot(x, 32, 32, 31.5); triangle(x, 32, 32, 30, '#fff'); return; }
+      if (kind === 'corner') { // the same symbol on the camera: fills the top left corner, only the lower right corner is round
+        x.fillStyle = look.strong[level]; x.fillRect(0, 0, 24, 30); x.fillRect(24, 0, 10, 20); x.beginPath(); x.moveTo(24, 20); x.arc(24, 20, 10, 0, Math.PI / 2); x.fill();
+        x.fillStyle = '#fff'; SMALL[level].forEach((row, j) => { for (let i = 0; i < 22; i++) if (row >> (21 - i) & 1) x.fillRect(5 + i, 4 + j, 1, 1); }); return;
+      }
       if (kind === 'app') { // small tile like in the menu, level: name of the app
         x.fillStyle = look.strong[level]; rr(x, 0, 0, 32, 32, 8); x.fill(); // no light border, it looks frayed on the display
         x.fillStyle = '#fff'; SMALL[level].forEach((row, j) => { for (let i = 0; i < 22; i++) if (row >> (21 - i) & 1) x.fillRect(5 + i, 5 + j, 1, 1); }); return;

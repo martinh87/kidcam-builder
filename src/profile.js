@@ -96,14 +96,16 @@
       // Play button of a video: must be the last element, the hidden print box (14, 244 pixels wide) is painted over everything before it
       play: { id: 8, icon: 0x40 } },
     // Symbol of the app at the top left. The original has one in most windows (element 0), coloring gets one instead of an unused text.
+    // It fills the corner and ends above the photos and coloring pages, which begin at line 30.
     apps: {
+      place: { x: 0, y: 0, w: 34, h: 30 },
       windows: { photo: 0x11739c, video: 0x117bac, music: 0x116094, gallery: 0x116810 }, entry: 40, coloring: { descriptor: 0x115af4, unused: 3 },
       maze: { descriptor: 0x53a00, first: 0x1a800208, entries: 9 }, // copy of the coloring layout, in unreachable game code
       icons: { photo: 0x38, video: 0x39, gallery: 0x3a, music: 0x3c, coloring: 0x3d, maze: 0x3e },
       colors: { photo: 'appPhoto', video: 'appVideo', gallery: 'appGallery', music: 'pink', coloring: 'appColoring', maze: 'appMaze' },
     },
     icons: { count: 88, flashOff: 0x19, flashOn: 0x1a, printer: [0x49, 0x4a], battery: [3, 4, 5, 6, 7, 8], transparent: 254,
-      sizes: { 0x38: [32, 32], 0x39: [32, 32], 0x3a: [32, 32], 0x3c: [32, 32], 0x3d: [32, 32], 0x3e: [32, 32] } }, // 60x60 in a game that no menu can open, used for smaller symbols
+      sizes: { 0x38: [34, 30], 0x39: [34, 30], 0x3a: [34, 30], 0x3c: [34, 30], 0x3d: [34, 30], 0x3e: [34, 30] } }, // 60x60 in a game that no menu can open, used for smaller symbols
 
     // Coloring pages: own list, SD card folder and shuffle (tests/coloring.s), placed in an unreachable game window
     coloringCode: {

@@ -203,7 +203,7 @@ test('simple picture view: only counter, battery, video and print message', opt,
   assert.deepStrictEqual(both.filter((x, i) => x[1] !== after[i][1]).map(([id]) => id), [16]); // only the print text moves
 });
 test('pictures: play button only for videos that are not running (simulated)', opt, () => {
-  const fw = K.build(orig, P, { simplePictures: true, appSymbols: true, icons: { [P.apps.icons.gallery]: new Uint8Array(1024) } }), v = new K.Firmware(fw, P), R = 0x2000000, o = P.pictures.descriptor;
+  const fw = K.build(orig, P, { simplePictures: true, appSymbols: true, icons: { [P.apps.icons.gallery]: new Uint8Array(34 * 30) } }), v = new K.Firmware(fw, P), R = 0x2000000, o = P.pictures.descriptor;
   let k = o; while (v.u16(k + 4) !== 8 || k === o) k += 40;
   const [x, y, w, h] = [8, 10, 12, 14].map((d) => v.u16(k + d)), i = v.icon(v.u32(k + 20) & 255);
   assert.deepStrictEqual([i.width, i.height, x + w / 2, y + h / 2, v.u32(k + 40)], [60, 60, 160, 120, 0]); // round button in the middle, painted last
@@ -223,7 +223,7 @@ test('symbol of the app at the top left of every window', opt, () => {
   for (const o of [{}, views, { ...views, simpleVideo: true, quickView: true, plainPrintMessages: true }]) {
     const fw = K.build(orig, P, { ...o, appSymbols: true });
     for (const [k, w] of Object.entries(at)) {
-      const l = list(fw, w), e = l[0]; assert.deepStrictEqual([e.handler, e.x, e.y, e.w, e.h, e.icon], [0x2039598, 4, 0, 32, 32, a.icons[k]], k);
+      const l = list(fw, w), e = l[0]; assert.deepStrictEqual([e.handler, e.x, e.y, e.w, e.h, e.icon], [0x2039598, 0, 0, 34, 30, a.icons[k]], k);
       if (o.simpleMusic) for (const id of { photo: [21, 19, 3, 20], video: [21, 4, 5], music: [3, 4], gallery: [4, 6, 8], coloring: [4, 14, 15] }[k]) if (l[id]) assert.ok(l[id].x >= 36, `${k} ${id}`);
     }
   }
@@ -234,15 +234,15 @@ test('symbol of the app at the top left of every window', opt, () => {
     assert.deepStrictEqual(found, []);
     for (const o of [{}, views, { ...views, plainPrintMessages: true }]) {
       const b = K.build(orig, P, { ...menu, ...o, appSymbols: true }), l = list(b, m.descriptor), c = list(b, at.coloring); assert.strictEqual(new K.Firmware(b, P).u32(w), 0x6000000 + m.descriptor);
-      assert.deepStrictEqual([l[0].icon, l[0].x, l[0].y], [0x3e, 4, 0]); assert.deepStrictEqual({ ...l, 0: 0 }, { ...c, 0: 0 }); assert.strictEqual(c[0].icon, a.icons.coloring);
+      assert.deepStrictEqual([l[0].icon, l[0].x, l[0].y], [0x3e, 0, 0]); assert.deepStrictEqual({ ...l, 0: 0 }, { ...c, 0: 0 }); assert.strictEqual(c[0].icon, a.icons.coloring);
     }
     assert.strictEqual(new K.Firmware(K.build(orig, P, menu), P).u32(w), 0x6000000 + at.coloring); assert.strictEqual(new K.Firmware(K.build(orig, P, { appSymbols: true }), P).u32(m.descriptor), m.first);
   }
   const c = list(K.build(orig, P, { appSymbols: true }), at.coloring), before = list(orig, at.coloring); // coloring: only the unused text is replaced
   assert.deepStrictEqual(Object.keys(before).filter((id) => c[id]?.raw !== before[id].raw), [String(a.coloring.unused)]); assert.strictEqual(Object.keys(c).length, Object.keys(before).length);
   const songs = (o) => list(K.build(orig, P, { simpleMusic: true, ...o }), P.songs.descriptor); assert.deepStrictEqual(songs({ appSymbols: true }), songs({})); // the list of songs stays the same
-  const small = new Uint8Array(1024).fill(252), v = new K.Firmware(K.build(orig, P, { appSymbols: true, icons: Object.fromEntries(Object.values(a.icons).map((id) => [id, small])) }), P), w = new K.Firmware(orig, P);
-  for (let i = 0; i < P.icons.count; i++) assert.strictEqual(v.icon(i).offset, w.icon(i).offset); for (const id of Object.values(a.icons)) assert.deepStrictEqual([v.icon(id).width, v.icon(id).height], [32, 32]);
+  const small = new Uint8Array(34 * 30).fill(252), v = new K.Firmware(K.build(orig, P, { appSymbols: true, icons: Object.fromEntries(Object.values(a.icons).map((id) => [id, small])) }), P), w = new K.Firmware(orig, P);
+  for (let i = 0; i < P.icons.count; i++) assert.strictEqual(v.icon(i).offset, w.icon(i).offset); for (const id of Object.values(a.icons)) assert.deepStrictEqual([v.icon(id).width, v.icon(id).height], [34, 30]);
 });
 test('simple photo mode: elements and buttons (simulated)', opt, () => {
   const fw = K.build(orig, P, { simplePhotoMode: true }), f = P.photo, v = new K.Firmware(fw, P), ids = [];
@@ -455,6 +455,7 @@ test('coloring pages: table, SD card and shuffle (simulated)', opt, () => {
   const ids = Array.from({ length: 40 }, (_, i) => fw.u32(P.coloringCode.config + 40 + i * 4));
   ids.forEach((id, i) => { const b = P.resources.base + id * 8, off = P.resources.base + fw.u32(b); assert.deepStrictEqual(build.slice(off, off + fw.u32(b + 4)), set[i]); assert.ok(off + set[i].length <= P.resources.end); });
   assert.ok(fw.u32(P.resources.base) > Math.max(...ids) * 8 + 8, 'table limit = offset of resource 0');
+  set.forEach((page, i) => assert.deepStrictEqual(fw.coloringPage(i), page)); assert.throws(() => fw.coloringPage(set.length)); // also the ones after the original resources
   const touched = new Set([...P.gameImages, ...Array.from({ length: 15 }, (_, i) => 56 + i)]);
   for (let i = 0; i < 81; i++) if (!touched.has(i)) assert.deepStrictEqual(fw.resourceBytes(i), o.resourceBytes(i), `resource ${i}`);
   for (const ticks of [0, 1, 12345, 999999, 0x7fffffff]) for (const files of [0, 1, 18, 199]) {
