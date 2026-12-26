@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.30';
+  K.version = '1.31';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -220,6 +220,24 @@
       if (this.u32(q.base) !== q.first || photo?.[1] !== q.photoExit + d || view?.[1] !== q.viewExit + d) fail('Quick view: unexpected code');
       q.patch.forEach((w, i) => this.set32(q.base + i * 4, w));
       this.set32(photo[2] + 4, q.photo + d); this.set32(view[2] + 4, q.view + d);
+    }
+    pagesStartCode() {
+      const q = this.p.pagesStart; if (this.u32(q.base) === q.patch[0]) return;
+      if (this.u32(q.base) !== q.first) fail('Settings pages: unexpected code');
+      q.patch.forEach((w, i) => this.set32(q.base + i * 4, w));
+    }
+    /** Settings list: left and right turn the page. The table of the keys gets two more rows, so it moves. */
+    settingsPages() {
+      const q = this.p.pagesStart, d = this.p.versionWindow.runDelta, rows = this.messages(q.window, q.end);
+      if (rows.length !== q.rows || rows.some(([k]) => Object.values(q.keys).includes(k))) fail('Settings pages: unexpected buttons');
+      this.pagesStartCode();
+      [...rows.map(([k, handler]) => [k, handler]), [q.keys.left, q.left + d], [q.keys.right, q.right + d], [q.end, 0]].flat().forEach((w, i) => this.set32(q.table + i * 4, w));
+      this.set32(q.window, q.table + d);
+    }
+    /** After switching on and the start picture, the photo mode opens instead of the main menu. */
+    startInPhotoMode() {
+      const q = this.p.pagesStart, [at, before] = q.startTask;
+      this.pagesStartCode(); this.patch32(at, before, (0x04000000 | (((q.start - at) >> 2) & 0x3ffffff)) >>> 0);
     }
     askPrint() {
       const a = this.p.askPrint, s = this.p.settings;
@@ -628,7 +646,7 @@
    * Builds a firmware. Without options the result is identical to the original.
    * options: { mainMenu, images: {id: Uint8Array}, settings, defaults, texts: {lang: {id: text}}, colors, icons: {id: palette indices},
    *            coloring: { pages: [Uint8Array], shuffle, hint }, font, blink, steadyMenu, simplePhotoMode, lightSettings,
-   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
+   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages, startInPhotoMode, printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
    */
   K.build = (original, profile, options = {}) => {
     const o = options, fw = new Firmware(original, profile, o.project ? TAIL + 12 : 0);
@@ -638,6 +656,8 @@
     if (o.coloring) fw.setColoring(o.coloring.pages, o.coloring.shuffle, o.coloring.hint);
     if (o.askPrint) fw.askPrint();
     if (o.quickView) fw.quickView();
+    if (o.settingsPages) fw.settingsPages();
+    if (o.startInPhotoMode) fw.startInPhotoMode();
     if (o.printHold) fw.printHold();
     if (o.plainPrintMessages) fw.plainPrintMessages();
     if (o.menuMusic === false) fw.stopMenuMusic();

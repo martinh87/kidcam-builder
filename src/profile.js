@@ -153,6 +153,19 @@
     // Messages around printing. popup: call that shows the name of the print mode when automatic printing is switched on.
     // titles: "show the title" of "Printing, please wait" in photo mode, pictures and coloring; windows: [layout, id of the title, id of the text]
     printMessages: { popup: 0x63258, popupCall: 0x4c5c0, titles: [0x627d4, 0x5f650, 0x598c8], windows: [[0x11739c, 23, 24], [0x116810, 15, 16], [0x115af4, 15, 16]], entry: 40, y: 68, centered: 54 },
+    // Settings list: left/right turn the page. Start in the photo mode (tests/pages-start.s), in unreachable game code
+    pagesStart: {
+      base: 0x54000, first: 0x18400209, left: 0x54000, right: 0x54008, start: 0x54088, table: 0x5409c, end: 0x23,
+      window: 0x91020, rows: 8, keys: { left: 0x16, right: 0x17 }, // the original list does not use these two keys
+      startTask: [0x44b5c, 0x9c600002], // "r3 = 2 (main menu)", after the start picture
+      patch: [
+        0x9cc00000, 0x00000002, 0x9cc00001, 0x9c21fff8, 0xd4014800, 0xd4013004, 0xbc240001, 0x10000017,
+        0x84850000, 0xbc240000, 0x10000014, 0x07ff9ac0, 0xa86b0000, 0x84c10004, 0xbc060000, 0x10000003,
+        0x07ffa5c6, 0x0000000d, 0x94e300fc, 0x8503015c, 0xe4a83800, 0x10000009, 0x84830160, 0xe4843800,
+        0xe0843802, 0x0c000002, 0x9c88ffff, 0xe0843b0a, 0xe0843b06, 0x07ffa3ff, 0x85210000, 0x9c210008,
+        0x9d600000, 0x44004800, 0x8c6e0009, 0xa46300ef, 0xd80e1809, 0x9c600004, 0x44004800,
+      ],
+    },
     // Back button: short = main menu, held = switch between photo mode and "My pictures" (tests/quick-view.s), in unreachable game code
     quickView: {
       base: 0x54c40, first: 0xd7e14ffc, photo: 0x54c40, view: 0x54c48, key: 0x1a, end: 0x23,

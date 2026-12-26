@@ -39,6 +39,8 @@ Many functions can be switched off or on one by one, so the camera can grow with
 
 A small symbol at the top left shows which app is open.
 
+If you like, the camera starts right in the photo mode after the start picture instead of the main menu. In the settings, the left and right buttons can turn the pages.
+
 ### Look, sounds and language
 
 - Calm, child-friendly artwork for all screens, with the child's name if you like
@@ -118,6 +120,7 @@ Only checked in the preview and in simulations so far:
 - printed coloring pages without the app symbol (1.25)
 - the French, Italian and Spanish camera messages
 - the new place of the app symbols in the corner and the folder `COLORS` (1.30)
+- starting in the photo mode and turning the pages of the settings (1.31)
 
 ## Development
 

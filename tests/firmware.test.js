@@ -136,6 +136,43 @@ test('quick view: hold the back button in photo mode and in the pictures (simula
   assert.deepStrictEqual(run(hold('photo', 5000, 6500), true, 0), []);
   assert.deepStrictEqual(run(hold('photo', 0xffffff00, 0xffffff00 + 900).map(([w, t, x]) => [w, t >>> 0, x])), toView); // clock overflow
 });
+test('settings: left and right turn the page (camera code, simulated)', opt, () => {
+  const q = P.pagesStart, D = P.versionWindow.runDelta, L = 0x6000000, R = 0x2000000, base = new K.Firmware(orig, P), end = q.table + (q.rows + 3) * 8;
+  { // nothing outside this code jumps or points into the replaced area
+    const into = (a) => a >= q.base && a < end, found = [];
+    for (let o = 0x2e00; o < 0x82000; o += 4) { const w = base.u32(o); if ([0, 1, 3, 4].includes(w >>> 26) && into(o + ((w << 6) >> 4)) && !into(o)) found.push(o); }
+    for (let o = 0x82000; o < 0x15a200; o += 4) if (into(base.u32(o) - D)) found.push(o);
+    assert.deepStrictEqual(found, []);
+  }
+  for (const more of [{}, { quickView: true, askPrint: true, printHold: true, startInPhotoMode: true, simpleMusic: true, simpleVideo: 'expert', mainMenu: ['photo', 'gallery', 'coloring', 'settings', 'maze', 'music'] }]) {
+    const fw = K.build(orig, P, { settingsPages: true, ...more }), v = new K.Firmware(fw, P), old = base.messages(q.window, q.end), now = v.messages(q.window, q.end), key = (k) => now.find(([m]) => m === k)[1];
+    assert.deepStrictEqual(now.slice(0, 8).map((r) => r.slice(0, 2)), old.map((r) => r.slice(0, 2))); assert.deepStrictEqual(now.slice(8).map(([k]) => k), [0x16, 0x17]);
+    // the list of the camera: 252 entries per page, 348 number of entries, 352 selected entry
+    const press = (k, count, at, state = 0, args = 1) => {
+      const LIST = 0x3200000, EV = 0x3100000, s = new Sim(fw, [R, R + 0x7f200], { 0x2037d2c: (r) => { assert.deepStrictEqual([r[3], r[4]], [0x111, 0]); return LIST; }, 0x203f820: [1], 0x203a270: (r) => { assert.strictEqual(r[3], LIST); if (r[4] < count) s.wr(LIST + 352, r[4]); return 0; } });
+      s.stubs = true; s.alias = [R, 0x2092000, L + 0x2e00 - R]; s.wr(LIST + 252, 5); s.wr(LIST + 348, count); s.wr(LIST + 352, at); s.wr(EV, state); s.call(key(k), 0x111, args, EV); return s.rd(LIST + 352);
+    };
+    for (let count = 1; count <= 18; count++) for (let at = 0; at < count; at++) {
+      const pages = Math.ceil(count / 5), page = Math.floor(at / 5), go = (d) => (pages === 1 ? at : ((page + d + pages) % pages) * 5);
+      assert.strictEqual(press(0x17, count, at), go(1), `right, ${at} of ${count}`); assert.strictEqual(press(0x16, count, at), go(-1), `left, ${at} of ${count}`);
+    }
+    for (const k of [0x16, 0x17]) { assert.strictEqual(press(k, 12, 0, 1), 0); assert.strictEqual(press(k, 12, 0, 2), 0); assert.strictEqual(press(k, 12, 0, 0, 0), 0); } // one page per press
+  }
+  const same = new K.Firmware(K.build(orig, P, { quickView: true }), P); assert.strictEqual(same.u32(q.window), base.u32(q.window)); assert.strictEqual(same.u32(q.base), q.first);
+});
+test('start in the photo mode: only the first task changes, the USB start stays (camera code, simulated)', opt, () => {
+  const L = 0x6000000, R = 0x2000000, SYS = 0x2099604, first = (fw, reason) => {
+    const s = new Sim(fw, [R, R + 0x7f200], { 0x203fea8: () => { s.sb(SYS + 9, reason); s.wr(SYS + 432, 0); return 0; }, 0x2053628: [0], 0x2001fa0: [0], 0x20475e0: [0], 0x20476ac: [0] });
+    s.stubs = true; s.alias = [R, 0x2092000, L + 0x2e00 - R]; s.call(0x2041d14); const [, task, param] = s.log.find(([a]) => a === 0x20475e0); return [task, param, s.rb(SYS + 9)];
+  };
+  const fw = K.build(orig, P, { startInPhotoMode: true }), both = K.build(orig, P, { startInPhotoMode: true, settingsPages: true });
+  for (const reason of [0x11, 0x14, 0x18]) { // ways to switch on
+    assert.deepStrictEqual(first(orig, reason), [2, 0, reason]);
+    for (const b of [fw, both]) assert.deepStrictEqual(first(b, reason), [4, 0, reason & ~0x10]); // the start picture does not appear again later
+  }
+  for (const b of [orig, fw, both]) assert.deepStrictEqual(first(b, 0x12), [0, 1, 0x12]); // charging or computer
+  assert.strictEqual(new K.Firmware(fw, P).u32(P.pagesStart.window), new K.Firmware(orig, P).u32(P.pagesStart.window));
+});
 test('automatic printing: only holding the printer button switches it (button driver simulated)', opt, () => {
   const h = P.printHold, D = P.versionWindow.runDelta, L = 0x6000000, DRIVER = L + 0x1e34c, KEYS = 0x20991e8, CFG = 0x1150, OUT = 0x3100000, base = new K.Firmware(orig, P);
   const table = (f) => Object.fromEntries(f.messages(h.window, h.end));

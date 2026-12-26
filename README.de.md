@@ -39,6 +39,8 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 
 Ein kleines Symbol oben links zeigt, welche App offen ist.
 
+Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Hauptmenü. In den Einstellungen kann man mit den Tasten links und rechts blättern.
+
 ### Aussehen, Töne und Sprache
 
 - Ruhige, kindgerechte Bilder für alle Bildschirme, auf Wunsch mit dem Namen des Kindes
@@ -118,6 +120,7 @@ Bisher nur in Vorschau und Simulation geprüft:
 - ausgedruckte Ausmalbilder ohne das App-Symbol (1.25)
 - die französischen, italienischen und spanischen Meldungen
 - die App-Symbole direkt in der Ecke und der Ordner `COLORS` (1.30)
+- Start im Fotomodus und Blättern in den Einstellungen (1.31)
 
 ## Lizenz und Herkunft
 
