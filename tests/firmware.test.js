@@ -602,3 +602,10 @@ test('version window: own text above the original version', opt, async () => {
   const again = await K.open(K.build(orig, P, { blink: 800, version: 'Mia', project: { versionText: 'Mia' } }));
   assert.strictEqual(again.project.versionText, 'Mia'); assert.deepStrictEqual(lines(again.base), [original]);
 });
+
+// Browsers keep files for a while. The version in the address makes them load all files of a new version together, so raise it with every release.
+test('the web page loads every file with the current version', () => {
+  const page = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8'), files = [...page.matchAll(/(?:src|href)="((?:src\/|style)[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(files.length > 5); for (const f of files) assert.ok(f.endsWith(`?v=${K.version}`), f);
+  assert.strictEqual(require('../package.json').version, `${K.version}.0`);
+});
