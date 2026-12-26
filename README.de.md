@@ -113,14 +113,9 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.31, außer den folgenden Punkten.
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32.
 
-Bisher nur in Vorschau und Simulation geprüft:
-- die einfache Bildansicht (1.21) und der kleinere Abstand zwischen Blitz und Drucker (1.23)
-- ausgedruckte Ausmalbilder ohne das App-Symbol (1.25)
-- die französischen, italienischen und spanischen Meldungen
-- der Ordner `COLORS` (1.30)
-- Blättern in den Einstellungen mit links und rechts (1.31)
+Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 
 ## Lizenz und Herkunft
 
