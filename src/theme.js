@@ -122,6 +122,8 @@
       scenery(x, 'day'); x.save(); x.translate(160, 146); mascot(x, 'happy'); x.restore();
       text(x, caption, 160, 222, 25, INK);
     },
+    /** The mascot alone, for the web page. Its middle is at 0, 0; it is about 132 x 101 */
+    mascot(x) { mascot(x, 'happy'); },
     shutdown(x, caption) {
       scenery(x, 'evening'); const red = look.body; x.save(); x.translate(160, 142);
       if (look.rim) { const w = '#fffdf8'; line(x, 18, w, () => { x.moveTo(56, 12); x.bezierCurveTo(78, 10, 84, -8, 88, -24); }); line(x, 18, w, () => { x.moveTo(-56, 14); x.lineTo(-74, 26); }); x.fillStyle = w; dot(x, 89, -29, 12); }

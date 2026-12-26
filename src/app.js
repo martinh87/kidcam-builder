@@ -589,14 +589,41 @@
     return { 8: L('Aus', 'Off'), 9: L('An', 'On'), 0x37: L('1X (Original)', '1X (native)') }[v] ?? S.texts[lang]?.[v] ?? base.text(lang, v);
   }
 
+  // Start page: the world of the start picture. Name and colour can be tried right away and are taken over when a firmware is opened.
+  const home = { color: 'classic', name: '', page: K.gallery.findIndex((g) => g.title === 'Elefant') };
+  const shots = new Image();
   function start(message) {
-    const f = h('input', { type: 'file', onchange: () => load(f.files[0]) });
-    app.replaceChildren(h('section', { className: 'card drop', ondragover: (e) => e.preventDefault(), ondrop: (e) => { e.preventDefault(); load(e.dataTransfer.files[0]); } },
-      h('h2', {}, L('Firmware öffnen', 'Open a firmware')),
-      h('p', { className: 'hint' }, L('Unterstützt wird im Moment nur ', 'Currently supported: '), K.profiles.map((p) => `${p.fileName} (${p.id})`).join(', '), L('. Die Datei bleibt auf deinem Gerät.', '. The file stays on your device.')),
-      h('p', { className: 'hint' }, L('Du kannst auch eine Firmware öffnen, die du hier erstellt hast, und daran weiterarbeiten.', 'You can also open a firmware made here and continue with it.')),
-      message && h('p', { className: 'error', role: 'alert' }, message), f, h('button', { className: 'primary', type: 'button', onclick: () => f.click() }, L('Datei auswählen', 'Choose file'))),
-      h('p', { className: 'hint' }, L('Für Größere gibt es ', 'For older kids and adults there is '), h('a', { href: 'https://martinh87.github.io/kidcam-pro/' }, 'KidCam Pro'), L(' mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs.', ' with all photo, video and music functions and three designs of its own.')));
+    const picture = `docs/images/apps-${ui}.png`; if (shots.getAttribute('src') !== picture) shots.src = picture;
+    const T = K.theme, f = h('input', { type: 'file', tabIndex: -1, 'aria-label': L('Firmware-Datei', 'Firmware file'), onchange: () => load(f.files[0]) }), choose = (className) => h('button', { className, type: 'button', onclick: () => f.click() }, L('Firmware öffnen', 'Open the firmware'));
+    const screen = (label) => { const c = h('canvas', { width: 320, height: 240, role: 'img', 'aria-label': label }); return [c, h('figure', {}, h('div', { className: 'screen' }, c), h('figcaption', {}, label))]; };
+    const hello = () => (home.name ? L(`Hallo ${home.name}!`, `Hello ${home.name}!`) : L('Hallo!', 'Hello!')), bubble = h('p', { className: 'bubble', 'aria-hidden': 'true' });
+    const live = [[L('Begrüßung mit Namen', 'Greeting with a name'), (x) => T.boot(x, hello())],
+      [L('Hauptmenü mit wenigen Apps', 'Main menu with a few apps'), (x) => T.menu(x, ['photo', 'gallery', 'coloring', 'settings'], Object.fromEntries(Object.keys(NAMES).map((k) => [k, name(k)])), 0)]].map(([label, paint]) => [...screen(label), paint]);
+    // the other screens come from the picture of the readme: column, row
+    const fixed = [[L('Ausmalbilder zum Drucken', 'Coloring pages to print'), 1, 1], [L('Labyrinthe, jedes Mal neu', 'Mazes, a new one every time'), 2, 1], [L('Fotos mit Bilderrahmen', 'Photos with picture frames'), 0, 0], [L('Musik und Hörspiele', 'Music and audio stories'), 3, 0]].map(([label, a, b]) => { const [c, fig] = screen(label), paint = () => c.getContext('2d').drawImage(shots, a * 352 + 8, b * 299 + 8, 320, 240, 0, 0, 320, 240); if (shots.complete) paint(); else shots.addEventListener('load', paint, { once: true }); return fig; });
+    const mascot = h('canvas', { className: 'mascot', role: 'img', 'aria-label': L('Eine lächelnde Kamera druckt ein Ausmalbild', 'A smiling camera prints a coloring page') }), paper = h('div', { className: 'paper' });
+    const print = () => { const g = K.gallery[home.page]; paper.replaceChildren(h('img', { src: `data:image/png;base64,${g.png}`, alt: L(g.title, g.en[1]) })); };
+    const show = () => {
+      T.use(home); bubble.textContent = hello(); live.forEach(([c, , paint]) => paint(c.getContext('2d')));
+      mascot.width = 840; mascot.height = 640; const x = mascot.getContext('2d'); x.scale(6, 6); x.translate(70, 55); T.mascot(x);
+      box.querySelectorAll('.swatches button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === home.color)));
+    };
+    const box = h('div', { className: 'home', ondragover: (e) => { e.preventDefault(); box.classList.add('over'); }, ondragleave: (e) => { if (!box.contains(e.relatedTarget)) box.classList.remove('over'); }, ondrop: (e) => { e.preventDefault(); box.classList.remove('over'); load(e.dataTransfer.files[0]); } }, f,
+      h('section', { className: 'hero' }, h('div', { className: 'land', 'aria-hidden': 'true' }), h('div', { className: 'wide' },
+        h('div', { className: 'say' }, h('h2', {}, L('Eine Kamera, die dein Kind allein bedienen kann.', 'A camera your child can use alone.')),
+          h('p', {}, L('Mach aus der kleinen Druckkamera eine, die zu deinem Kind passt: große Bilder, wenige Tasten, eigene Farben.', 'Turn the little print camera into one that fits your child: large pictures, few buttons, its own colours.')),
+          h('div', { className: 'try' },
+            h('label', {}, h('span', {}, L('Wie heißt dein Kind?', 'What is your child’s name?')), h('input', { type: 'text', maxLength: 16, value: home.name, placeholder: 'Mia', autocomplete: 'off', oninput: (e) => { home.name = e.target.value.trim(); show(); } })),
+            h('div', { role: 'group', 'aria-label': L('Farbe der Kamera', 'Colour of the camera') }, h('span', {}, L('Welche Farbe hat die Kamera?', 'Which colour is the camera?')), h('div', { className: 'swatches' }, Object.entries(T.cameraColors).map(([k, c]) => h('button', { type: 'button', 'data-color': k, title: L(...COLOR_NAMES[k]), 'aria-label': L(...COLOR_NAMES[k]), style: k === 'classic' ? 'background:conic-gradient(#cc8570 25%,#6694ad 0 50%,#998fad 0 75%,#80a178 0)' : `background:${c}`, onclick: () => { home.color = k; show(); } }))))),
+          choose('primary')),
+        h('div', { className: 'printer' }, paper, mascot, bubble, h('button', { type: 'button', className: 'again', onclick: () => { home.page = (home.page + 7) % K.gallery.length; print(); } }, L('Noch ein Bild drucken', 'Print another picture'))))),
+      h('section', { className: 'wide screens' }, h('h2', {}, L('Das sieht dein Kind', 'What your child sees')), h('p', {}, L('Du bestimmst, was die Kamera kann. Alles andere verschwindet aus dem Menü.', 'You decide what the camera can do. Everything else disappears from the menu.')), h('div', { className: 'grid' }, live.map((l) => l[1]), fixed)),
+      h('section', { className: 'wide begin' },
+        h('div', {}, h('h2', {}, L('So geht es los', 'Getting started')), h('p', {}, L(`Du brauchst die Datei ${K.profiles[0].fileName} zu deiner Kamera. Sie bleibt auf deinem Gerät, nichts wird hochgeladen.`, `You need the file ${K.profiles[0].fileName} for your camera. It stays on your device, nothing is uploaded.`)), h('p', {}, L('Hier erstellte Dateien kannst du ebenso öffnen und weiterbearbeiten.', 'Files made here can be opened and edited again as well.')), message && h('p', { className: 'error', role: 'alert' }, message), choose('primary')),
+        h('div', {}, h('h2', {}, L('Passt meine Kamera?', 'Does my camera fit?')), h('p', {}, L('Schau auf der Kamera unter Einstellungen → Version nach. Dort muss genau das stehen:', 'Look on the camera under Settings → Version. It has to show exactly this:')), K.profiles.map((p) => h('p', { className: 'code' }, p.id)), h('p', {}, L('Nutzung auf eigenes Risiko: Ein abgebrochenes Update kann die Kamera unbrauchbar machen.', 'Use at your own risk: an interrupted update can brick the camera.')))),
+      h('p', { className: 'wide sibling' }, L('Für Größere gibt es ', 'For older kids and adults there is '), h('a', { href: 'https://martinh87.github.io/kidcam-pro/' }, 'KidCam Pro'), L(' mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs.', ' with all photo, video and music functions and three designs of its own.')));
+    document.body.classList.add('start'); app.replaceChildren(box); print(); show();
+    if (message) box.querySelector('.error').scrollIntoView({ block: 'center' });
   }
   async function load(file) {
     if (!file) return;
@@ -604,7 +631,7 @@
       const b = new Uint8Array(await file.arrayBuffer()); let c = null;
       try { P = await K.identify(b); orig = b; } catch (e) { c = await K.open(b); P = c.profile; orig = c.base; }
       await prepareGallery();
-      custom = c; base = new K.Firmware(orig, P); S = c ? restore(c) : calm(); textLang = S.defaults.language === 1 ? 0 : S.defaults.language; page = 0; sel = 0; area = 'look'; preview = 'menu'; template = state(); render();
+      custom = c; base = new K.Firmware(orig, P); S = c ? restore(c) : Object.assign(calm(), { color: home.color, childName: home.name }); textLang = S.defaults.language === 1 ? 0 : S.defaults.language; page = 0; sel = 0; area = 'look'; preview = 'menu'; template = state(); render(); window.scrollTo(0, 0);
     } catch (e) {
       start(e.code === 'MODIFIED' ? L('Diese Datei wurde verändert, aber nicht mit diesem Builder (ab Version 1.5). Bitte nimm die Ausgangsdatei.', 'This file was modified, but not with this builder (version 1.5 or later). Please use the source file.')
         : e.code === 'UNKNOWN' ? L('Diese Firmware ist nicht bekannt. Zum Schutz deiner Kamera wird sie nicht bearbeitet.', 'This firmware is not known. To protect your camera, it is not edited.') : e.message);
@@ -613,7 +640,7 @@
 
   function render() {
     document.documentElement.lang = ui; for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === ui));
-    if (!orig) return start();
+    if (!orig) return start(); document.body.classList.remove('start');
     K.theme.use(S);
     const scroll = app.querySelector('.texts')?.scrollTop || 0, focusable = () => [...app.querySelectorAll('button, input, select, summary')], at = focusable().indexOf(document.activeElement), tag = document.activeElement?.tagName;
     found = null;
