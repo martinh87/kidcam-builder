@@ -1,6 +1,6 @@
 (function (K) {
   'use strict';
-  let ui = (navigator.language || 'de').startsWith('de') ? 'de' : 'en';
+  let ui = 'en';
   const L = (de, en) => (ui === 'de' ? de : en);
   const app = document.getElementById('app');
   const h = (tag, props = {}, ...kids) => {
