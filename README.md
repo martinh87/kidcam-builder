@@ -24,7 +24,7 @@ Many functions can be switched off or on one by one, so the camera can grow with
 |---|---|---|
 | Photo | flash and zoom only | plus picture frames and photo effects, or all original functions |
 | Video | light, time and battery only | plus slow motion, time lapse and effects, or all original functions |
-| Main menu | only the apps you choose, 2 to 4 | up to 6 apps |
+| Main menu | only the apps you choose, 2 to 6 | up to 6 apps |
 | Settings | only the entries you choose, all others keep a fixed value | all entries |
 | Printing | asks before it prints | prints right after the photo |
 

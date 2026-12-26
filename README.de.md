@@ -24,7 +24,7 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 |---|---|---|
 | Foto | nur Blitz und Zoom | dazu Bilderrahmen und Fotoeffekte, oder alle ursprünglichen Funktionen |
 | Video | nur Licht, Zeit und Akku | dazu Zeitlupe, Zeitraffer und Effekte, oder alle ursprünglichen Funktionen |
-| Hauptmenü | nur die Apps, die du auswählst, 2 bis 4 | bis zu 6 Apps |
+| Hauptmenü | nur die Apps, die du auswählst, 2 bis 6 | bis zu 6 Apps |
 | Einstellungen | nur die Punkte, die du auswählst, der Rest behält einen festen Wert | alle Punkte |
 | Drucken | fragt vor dem Drucken | druckt sofort nach dem Foto |
 
