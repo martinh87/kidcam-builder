@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.32';
+  K.version = '1.33';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -54,9 +54,9 @@
 
   K.fromBase64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   K.rgbTo565 = (r, g, b) => ((0x1f << 16) | (Math.round(r / 255 * 31) << 11) | (Math.round(g / 255 * 63) << 5) | Math.round(b / 255 * 31)) >>> 0;
-  K.menuSizes = [2, 3, 4, 6];
+  K.menuSizes = [2, 3, 4, 5, 6];
   // up/down key: index <= limit ? index + step : index - step
-  const GRID = { 2: { step: 1, limit: 0 }, 3: { step: 0, limit: 0 }, 4: { step: 2, limit: 1 }, 6: { step: 3, limit: 2 } };
+  const GRID = { 2: { step: 1, limit: 0 }, 3: { step: 0, limit: 0 }, 4: { step: 2, limit: 1 }, 5: { step: 0, limit: 0, inOrder: true }, 6: { step: 3, limit: 2 } };
 
   class Firmware {
     constructor(bytes, profile, reserve = 0) {
@@ -535,6 +535,8 @@
         this.patch32(o + 8, addi(3, 3, -3), addi(3, 3, -grid.step));
         this.patch32(o + 16, addi(3, 3, 3), addi(3, 3, grid.step));
       }
+      // Rows of different length (3 + 2): up and down go to the previous and next entry, like left and right.
+      if (grid.inOrder) for (const [at, from, to] of c.upDownKeys) this.patch32(at, from, to);
       // Labels are part of the images now: always take the "hide labels" branch.
       const [a, b, d] = c.label;
       this.patch32(a, ori(14, 4, 0), addi(14, 0, 0));

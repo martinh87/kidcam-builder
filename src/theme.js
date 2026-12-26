@@ -101,8 +101,9 @@
     use, cameraColors: Object.fromEntries(Object.entries(COLORS).map(([k, c]) => [k, c.swatch])),
     /** x, y, width and height of the entries in the main menu */
     menuTiles(n) {
-      const cols = { 2: 2, 3: 3, 4: 2, 6: 3 }[n] || 3, two = n > 3, gap = cols === 3 ? 7 : 8, w = (W - 12 - gap * (cols - 1)) / cols;
-      return Array.from({ length: n }, (_, i) => [6 + (i % cols) * (w + gap), (two ? 9 : 45) + Math.floor(i / cols) * 115, w, two ? 107 : 150]);
+      const cols = { 2: 2, 3: 3, 4: 2, 5: 3, 6: 3 }[n] || 3, two = n > 3, gap = cols === 3 ? 7 : 8, w = (W - 12 - gap * (cols - 1)) / cols;
+      const indent = (i) => (n === 5 && i > 2 ? (w + gap) / 2 : 0); // the two entries of the second row are centred
+      return Array.from({ length: n }, (_, i) => [6 + indent(i) + (i % cols) * (w + gap), (two ? 9 : 45) + Math.floor(i / cols) * 115, w, two ? 107 : 150]);
     },
     /** keys: main menu entries, selected: index or -1 */
     /** colored: the selected entry has its colour, the others are gray; without it, the selected entry has a frame */

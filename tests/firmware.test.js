@@ -27,15 +27,16 @@ test('changed output gets a new timestamp, nothing else in the header changes', 
 const IDX = 0x2099a88, EV = 0x2f00000, SHOW = 0x6039cd4, START = 0x604a3e0;
 const key = (fw, handler, idx) => { const s = new Sim(fw); s.wr(IDX, idx); s.wr(EV, 0); s.call(handler, 0x111, 1, EV); return s; };
 const H = { ok: 0x60579f0, right: 0x6057b54, left: 0x6057bd0, up: 0x6057c50, down: 0x6057cd0, find: 0x6057a74, label: 0x6057728 };
-const menus = { 2: ['photo', 'settings'], 3: ['photo', 'gallery', 'settings'], 4: ['photo', 'gallery', 'coloring', 'settings'], 6: ['settings', 'music', 'photo', 'video', 'coloring', 'gallery'] };
+const menus = { 2: ['photo', 'settings'], 3: ['photo', 'gallery', 'settings'], 4: ['photo', 'gallery', 'coloring', 'settings'], 5: ['photo', 'video', 'music', 'gallery', 'settings'], 6: ['settings', 'music', 'photo', 'video', 'coloring', 'gallery'] };
 for (const n of K.menuSizes) test(`main menu with ${n} entries (simulated)`, opt, () => {
   const fw = K.build(orig, P, { mainMenu: menus[n] }), items = menus[n].map((k) => P.mainMenu.tasks.find((t) => t.key === k));
   for (let i = 0; i < n; i++) {
     assert.strictEqual(key(fw, H.right, i).rd(IDX), (i + 1) % n);
     assert.strictEqual(key(fw, H.left, i).rd(IDX), (i + n - 1) % n);
-    const step = { 2: 1, 3: 0, 4: 2, 6: 3 }[n];
-    for (const h of [H.up, H.down]) {
-      const s = key(fw, h, i), to = (i + step) % n;
+    const step = { 2: 1, 3: 0, 4: 2, 6: 3 }[n], at = new K.Firmware(fw, P);
+    for (const [slot, code, d] of [[0x91f60, 0x14, n - 1], [0x91f68, 0x15, 1]]) { // the buttons up and down as the camera calls them; five entries: previous and next
+      assert.strictEqual(at.u32(slot), code);
+      const s = key(fw, at.u32(slot + 4) - P.versionWindow.runDelta + 0x6000000, i), to = (i + (n === 5 ? d : step)) % n;
       assert.strictEqual(s.rd(IDX), to);
       assert.strictEqual(s.log.filter((l) => l[0] === SHOW).pop()[1], items[to].res);
     }
@@ -46,7 +47,7 @@ for (const n of K.menuSizes) test(`main menu with ${n} entries (simulated)`, opt
   assert.ok(s.log.filter((l) => l[0] === 0x603f9dc).every((l) => l[2] === 0) && !s.log.some((l) => l[0] === 0x603fa9c));
 });
 test('invalid menus are refused', opt, () => {
-  for (const m of [['settings'], ['photo', 'gallery'], ['photo', 'photo', 'settings'], ['photo', 'video', 'music', 'gallery', 'settings']]) assert.throws(() => K.build(orig, P, { mainMenu: m }));
+  for (const m of [['settings'], ['photo', 'gallery'], ['photo', 'photo', 'settings'], ['photo', 'video', 'music', 'gallery', 'coloring', 'maze', 'settings']]) assert.throws(() => K.build(orig, P, { mainMenu: m }));
 });
 test('settings: order, hidden entries stay available', opt, () => {
   const keys = ['volume', 'language', 'version'], fw = new K.Firmware(K.build(orig, P, { settings: keys }), P);
