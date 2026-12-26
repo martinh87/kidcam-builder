@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.36';
+  K.version = '1.37';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
