@@ -196,7 +196,7 @@
   }
   async function draw() {
     const err = document.getElementById('err'), dl = document.getElementById('download');
-    let bytes; try { bytes = build(); err.textContent = ''; } catch (e) { err.textContent = !K.menuSizes.includes(S.menu.length) ? L(`Das Hauptmenü hat ${S.menu.length} Einträge. Möglich sind 2, 3, 4 oder 6.`, `The main menu has ${S.menu.length} entries. 2, 3, 4 or 6 are possible.`) : e.code === 'FULL' ? L('Der Speicher der Kamera ist voll. Bitte wähle weniger Ausmalbilder aus.', 'The camera memory is full. Please select fewer coloring pages.') : e.message; if (dl) dl.disabled = true; return; }
+    let bytes; try { bytes = build(); err.textContent = ''; } catch (e) { err.textContent = !K.menuSizes.includes(S.menu.length) ? L(`Das Hauptmenü hat ${S.menu.length} Einträge. Möglich sind 2 bis 6.`, `The main menu has ${S.menu.length} entries. 2 to 6 are possible.`) : e.code === 'FULL' ? L('Der Speicher der Kamera ist voll. Bitte wähle weniger Ausmalbilder aus.', 'The camera memory is full. Please select fewer coloring pages.') : e.message; if (dl) dl.disabled = true; return; }
     if (dl) dl.disabled = !document.getElementById('agree').checked;
     const fw = new K.Firmware(bytes, P), lang = S.defaults.language;
     canvas.setAttribute('aria-label', `${L('Vorschau', 'Preview')}: ${preview}`);
@@ -406,8 +406,8 @@
   }
   function menuArea() {
     return [
-      !K.menuSizes.includes(S.menu.length) && h('p', { className: 'warn', role: 'status' }, L(`Gerade sind es ${S.menu.length} Einträge. Möglich sind 2, 3, 4 oder 6. Bitte hake noch einen an oder ab.`, `There are ${S.menu.length} entries now. 2, 3, 4 or 6 are possible. Please tick or untick one more.`)),
-      h('div', { className: 'set', 'data-title': L('Einträge und Reihenfolge', 'Entries and order') }, h('h3', {}, L('Einträge und Reihenfolge', 'Entries and order')), h('p', {}, L('2, 3, 4 oder 6 Einträge. „Einstellungen“ ist immer dabei.', '2, 3, 4 or 6 entries. "Settings" is always included.')),
+      !K.menuSizes.includes(S.menu.length) && h('p', { className: 'warn', role: 'status' }, L(`Gerade sind es ${S.menu.length} Einträge. Möglich sind 2 bis 6. Bitte ändere die Auswahl.`, `There are ${S.menu.length} entries now. 2 to 6 are possible. Please change the selection.`)),
+      h('div', { className: 'set', 'data-title': L('Einträge und Reihenfolge', 'Entries and order') }, h('h3', {}, L('Einträge und Reihenfolge', 'Entries and order')), h('p', {}, L('2 bis 6 Einträge. „Einstellungen“ ist immer dabei.', '2 to 6 entries. "Settings" is always included.')),
         orderList(P.mainMenu.tasks.map((t) => t.key), S.menu, (k, on) => { S.menuChanged = true; preview = 'menu'; S.menu = on ? S.menu.filter((x) => x !== k) : [...S.menu, k]; }, ['settings'])),
       row(L('Ausgewählter Eintrag', 'Selected entry'), select([['color', L('farbig, der Rest grau', 'coloured, the rest gray')], [500, L('Rahmen, blinkt schnell', 'frame, blinks fast')], [800, L('Rahmen, blinkt mittel', 'frame, blinks medium')], [1200, L('Rahmen, blinkt langsam', 'frame, blinks slowly')]], S.menuColored ? 'color' : S.blink, (v) => { S.menuColored = v === 'color'; if (S.menuColored) S.menuChanged = true; else S.blink = +v; preview = 'menu'; }), L('Woran man erkennt, was gerade ausgewählt ist. Im Original blinkt der Rahmen schnell.', 'Shows what is currently selected. In the original, the frame blinks fast.')),
       toggle('appIcons', L('Symbol der App oben links', 'Symbol of the app at the top left'), 'photo', L('In jeder App sieht man klein, wo man gerade ist.', 'Every app shows in small where you are.'), L('Gilt für Foto, Video, Musik, „Meine Bilder“, Ausmalen und Labyrinth. Das Symbol wird nicht mitgedruckt.', 'For photo, video, music, "My pictures", coloring and the maze. The symbol is not printed.')),
