@@ -127,9 +127,7 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs und fünf Einträge im Hauptmenü.
-
-Noch nicht auf einer Kamera getestet: das länger angezeigte Startbild (1.38).
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs, fünf Einträge im Hauptmenü und das länger angezeigte Startbild (1.38).
 
 Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 

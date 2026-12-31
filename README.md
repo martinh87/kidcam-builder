@@ -127,9 +127,7 @@ Everything runs on your device. A file made with the builder contains your setti
 
 ## Status
 
-Tested on a real camera: all functions up to version 1.32, the five designs and five entries in the main menu.
-
-Not yet tested on a camera: the start picture that stays longer (1.38).
+Tested on a real camera: all functions up to version 1.32, the five designs, five entries in the main menu and the start picture that stays longer (1.38).
 
 Not yet checked by native speakers: the French, Italian and Spanish camera messages.
 
