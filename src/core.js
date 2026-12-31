@@ -239,6 +239,7 @@
       const q = this.p.startWait;
       if (!(seconds > 0 && seconds <= q.max)) fail('Start picture: invalid time');
       q.patch.forEach((w, i) => this.patch32(q.base + i * 4, q.before[i], i === q.time ? (w | Math.round(seconds * 1000)) >>> 0 : w));
+      q.closePatch.forEach((w, i) => this.patch32(q.close + i * 4, q.closeBefore[i], w));
     }
     /** After switching on and the start picture, the photo mode opens instead of the main menu. */
     startInPhotoMode() {

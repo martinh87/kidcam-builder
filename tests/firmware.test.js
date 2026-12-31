@@ -618,7 +618,17 @@ test('start picture: stays longer only when switching on, after its sound (camer
     assert.deepStrictEqual(run(fw, 1, 0, 1), ['picture 15', 'wait 50', 'sound 1', `wait ${seconds * 1000}`]);
     assert.deepStrictEqual(run(fw, 0, 0, 1), ['picture 15', 'wait 50', `wait ${seconds * 1000}`]); // without sound
     for (const other of [[1, 1, 0], [0, 0, 0], [0, 0, 2]]) assert.deepStrictEqual(run(fw, ...other), run(orig, ...other)); // power off, empty battery
-    const changed = Array.from(fw.keys()).filter((i) => fw[i] !== orig[i] && (i < P.timestamp || i >= P.timestamp + 4)); assert.ok(changed.every((i) => i >= q.base && i < q.base + q.patch.length * 4));
+    const changed = Array.from(fw.keys()).filter((i) => fw[i] !== orig[i] && (i < P.timestamp || i >= P.timestamp + 4)); assert.ok(changed.every((i) => (i >= q.base && i < q.base + q.patch.length * 4) || (i >= q.close && i < q.close + q.closePatch.length * 4)));
   }
   for (const bad of [-1, 11, NaN]) assert.throws(() => new K.Firmware(orig, P).setStartWait(bad), /invalid time/);
+});
+// The original code shows the start picture whenever the charging screen closes, also if the camera then switches off
+test('start picture: not shown when the charging cable is removed and the camera switches off (camera code, simulated)', opt, () => {
+  const L = 0x6000000, q = P.startWait, NEXT = 0x20984f0, fw = K.build(orig, P, { startWait: 3 });
+  const close = (b, next) => { const s = new Sim(b, [L + q.close, L + q.close + q.closePatch.length * 4]); s.wr(NEXT, next); s.call(L + q.close, 9, 9, 9); return s.log.filter(([a]) => a === L + 0x429a0).map(([, a, c]) => [a, c]); };
+  assert.deepStrictEqual(close(orig, 1), [[1, 0]]); assert.deepStrictEqual(close(fw, 1), []);
+  for (const next of [0, 2, 3, 11, 16]) assert.deepStrictEqual(close(fw, next), close(orig, next)); // switched on while charging: as before
+  const all = (b, next) => { const s = new Sim(b, [L + 0x429a0, L + 0x4afd8], { [L + 0x4c1ac]: [6] }); s.stubs = true; for (const a of [0x39cd4, 0x66e0, 0x30178, 0x4b8e4, 0x4c1ac, 0x48c8, 0x3a084]) s.results[L + a] ??= [6]; s.wr(NEXT, next); s.call(L + q.close); return s.log.filter(([a]) => [0x39cd4, 0x30178, 0x3a084].includes(a - L)).map(([, v]) => v); };
+  assert.deepStrictEqual(all(fw, 2), [15, 50, 1, 3000]); assert.deepStrictEqual(all(fw, 1), []);
+  const plain = K.build(orig, P, { chargeStep: 2 }); for (let i = q.close; i < q.close + 64; i++) assert.strictEqual(plain[i], orig[i]);
 });
