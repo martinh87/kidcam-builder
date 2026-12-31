@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '1.37';
+  K.version = '1.38';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -233,6 +233,12 @@
       this.pagesStartCode();
       [...rows.map(([k, handler]) => [k, handler]), [q.keys.left, q.left + d], [q.keys.right, q.right + d], [q.end, 0]].flat().forEach((w, i) => this.set32(q.table + i * 4, w));
       this.set32(q.window, q.table + d);
+    }
+    /** Shows the start picture for some more seconds */
+    setStartWait(seconds) {
+      const q = this.p.startWait;
+      if (!(seconds > 0 && seconds <= q.max)) fail('Start picture: invalid time');
+      q.patch.forEach((w, i) => this.patch32(q.base + i * 4, q.before[i], i === q.time ? (w | Math.round(seconds * 1000)) >>> 0 : w));
     }
     /** After switching on and the start picture, the photo mode opens instead of the main menu. */
     startInPhotoMode() {
@@ -658,7 +664,7 @@
    * Builds a firmware. Without options the result is identical to the original.
    * options: { mainMenu, images: {id: Uint8Array}, settings, defaults, texts: {lang: {id: text}}, colors, icons: {id: palette indices},
    *            coloring: { pages: [Uint8Array], shuffle, hint }, font, blink, steadyMenu, simplePhotoMode, lightSettings,
-   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages (only used if anything else changes), startInPhotoMode, printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
+   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages (only used if anything else changes), startInPhotoMode, startWait (seconds), printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
    */
   K.build = (original, profile, options = {}) => {
     const o = options, fw = new Firmware(original, profile, o.project ? TAIL + 12 : 0);
@@ -689,6 +695,7 @@
     if (o.blink) fw.setBlink(o.blink);
     if (o.steadyMenu) fw.steadyMenu();
     if (o.chargeStep) fw.setChargeStep(o.chargeStep);
+    if (o.startWait) fw.setStartWait(o.startWait);
     for (const [lang, list] of Object.entries(o.texts || {})) for (const [id, text] of Object.entries(list)) fw.setText(+lang, +id, text);
     if (o.simpleMusic) fw.songList(); // the same
     if (o.simpleVideo) fw.simpleVideo(o.simpleVideo === 'expert'); // after the texts, it needs some of them

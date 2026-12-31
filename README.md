@@ -47,6 +47,8 @@ A small symbol at the top left shows which app is open.
 
 The menu, the start picture and the other screens come in five designs, each in the colour of your camera. Only the selected one gets into the camera.
 
+The start picture greets your child by name or, as "Lost & Found", shows a contact in case the camera gets lost. To leave enough time for reading, it can stay 2, 3 or 5 seconds longer.
+
 If you like, the camera starts right in the photo mode after the start picture instead of the main menu. In the settings, the left and right buttons turn the pages.
 
 ### Look, sounds and language
@@ -126,6 +128,8 @@ Everything runs on your device. A file made with the builder contains your setti
 ## Status
 
 Tested on a real camera: all functions up to version 1.32, the five designs and five entries in the main menu.
+
+Not yet tested on a camera: the start picture that stays longer (1.38).
 
 Not yet checked by native speakers: the French, Italian and Spanish camera messages.
 

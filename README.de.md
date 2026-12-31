@@ -47,6 +47,8 @@ Ein kleines Symbol oben links zeigt, welche App offen ist.
 
 Menü, Startbild und die anderen Bildschirme gibt es in fünf Designs, jedes in der Farbe deiner Kamera. In die Kamera kommt nur das ausgewählte.
 
+Das Startbild begrüßt dein Kind mit Namen oder zeigt als „Lost & Found“ einen Kontakt, falls die Kamera verloren geht. Damit man ihn in Ruhe lesen kann, bleibt es auf Wunsch 2, 3 oder 5 Sekunden länger stehen.
+
 Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Hauptmenü. In den Einstellungen blättert man mit den Tasten links und rechts.
 
 ### Aussehen, Töne und Sprache
@@ -126,6 +128,8 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 ## Stand
 
 Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs und fünf Einträge im Hauptmenü.
+
+Noch nicht auf einer Kamera getestet: das länger angezeigte Startbild (1.38).
 
 Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 

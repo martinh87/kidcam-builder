@@ -155,6 +155,13 @@
     // Messages around printing. popup: call that shows the name of the print mode when automatic printing is switched on.
     // titles: "show the title" of "Printing, please wait" in photo mode, pictures and coloring; windows: [layout, id of the title, id of the text]
     printMessages: { popup: 0x63258, popupCall: 0x4c5c0, titles: [0x627d4, 0x5f650, 0x598c8], windows: [[0x11739c, 23, 24], [0x116810, 15, 16], [0x115af4, 15, 16]], entry: 40, y: 68, centered: 54 },
+    // The start picture stays longer: after its sound the program waits with its own waiting function. The room comes from a message for developers.
+    // The pictures for power off (r2 = 0) and an empty battery (r2 = 2) stay as they are.
+    startWait: {
+      base: 0x42a1c, max: 10, time: 10, // word of the patch with the time in ms
+      before: [0x040025e4, 0x18600611, 0xd4015800, 0xa863191c, 0x07ff07a7, 0x9d600000, 0xe4145800, 0x10000006, 0x040025dc, 0xa86e0000, 0xa8920000, 0xa4ab00ff, 0x07ffdd8e],
+      patch: [0x9d600000, 0xe4145800, 0x10000006, 0x040025e1, 0xa86e0000, 0xa8920000, 0xa4ab00ff, 0x07ffdd93, 0xbc220001, 0x10000004, 0x9c600000, 0x07ffb5cc, 0x15000000],
+    },
     // Settings list: left/right turn the page. Start in the photo mode (tests/pages-start.s), in unreachable game code
     pagesStart: {
       base: 0x54000, first: 0x18400209, left: 0x54000, right: 0x54008, start: 0x54088, table: 0x5409c, end: 0x23,

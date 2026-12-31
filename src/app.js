@@ -54,11 +54,16 @@
     return t.replace(/(\s?[!！])$/, (_, end) => (S.defaults.language === 1 ? '，' : k === 'boot' ? ' ' : ', ') + n + end);
   };
   const setWord = (k) => (v) => { if (!v || v === withName(k, CAPTIONS[S.defaults.language][k])) delete S.words[k]; else S.words[k] = v; };
+  /** Start picture: greeting or a card with the contact for whoever finds the camera */
+  const LOST = ['Found? Please call:', '捡到请联系：', 'Trouvé ? Appelez :', 'Gefunden? Bitte anrufen:', 'Trovata? Chiamare:', '¿Encontrada? Llame al:'];
+  const lostTitle = () => S.lostTitle || LOST[S.defaults.language];
+  const drawBoot = (x) => (S.bootText === 'lost' ? K.theme.lostFound(x, lostTitle(), S.lostContact) : K.theme.boot(x, word('boot')));
+  const startWait = () => S.startWait ?? (S.themed && S.bootText === 'lost' ? 3 : 0); // until a time is selected, it follows the kind of text
   let orig, P, base, custom = null, S, preview = 'menu', sel = 0, page = 0, textLang = 3;
   const canvas = h('canvas', { width: 320, height: 240, role: 'img' }), ctx = canvas.getContext('2d', { willReadFrequently: true });
   const paint = (w, hh, f) => { const c = h('canvas', { width: w, height: hh }), x = c.getContext('2d', { willReadFrequently: true }); f(x); return x; };
   const original = () => ({
-    themed: false, design: 'calm', color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, askPrint: false, quickView: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
+    themed: false, design: 'calm', color: 'classic', menu: P.mainMenu.tasks.filter((t) => !t.added).map((t) => t.key), menuChanged: false, menuColored: false, words: {}, versionText: '', childName: '', nameOff: true, bootText: 'greeting', lostTitle: '', lostContact: '', startWait: null, askPrint: false, quickView: false, startInPhotoMode: false, printHold: false, plainPrintMessages: false, simplePictures: false, appIcons: false, simpleVideo: false, videoExpert: false, photoExpert: false, simpleMusic: false, frames: [], sounds: Object.fromEntries(Object.keys(P.sounds).map((k) => [k, 'original'])), ownSounds: {},
     settings: [...P.settings.keys], defaults: Object.fromEntries(Object.entries(P.defaults).map(([k, d]) => [k, d.added ? 9 : base.getDefault(k)])), texts: {}, fixUmlauts: false, simplePhotoMode: false, font: false, blink: P.blink.original, chargeStep: P.chargeStep.original, coloring: null, images: {},
   });
   // a custom file with own coloring pages no longer contains the original ones
@@ -114,7 +119,8 @@
       if (S.menuColored) o.steadyMenu = true;
     }
     if (S.themed) {
-      for (const k of ['boot', 'shutdown', 'charge', 'lowBattery', 'usb', 'webcam']) put(P.res[k], (x) => K.theme[k](x, word(k)));
+      put(P.res.boot, drawBoot);
+      for (const k of ['shutdown', 'charge', 'lowBattery', 'usb', 'webcam']) put(P.res[k], (x) => K.theme[k](x, word(k)));
       put(P.res.settingsBg, (x) => K.theme.settingsLight(x, word('settings'))); o.colors = K.theme.colors; o.lightSettings = true;
       const b = P.chargeBar, bar = paint(b.width, b.height, K.theme.chargeBar);
       o.images[P.res.chargeBar] = K.encodeJpegToFit(bar.getImageData(0, 0, b.width, b.height).data, b.width, b.height, 8000).jpeg;
@@ -144,6 +150,7 @@
     if (S.askPrint) o.askPrint = true;
     if (S.quickView) o.quickView = true;
     if (S.startInPhotoMode) o.startInPhotoMode = true;
+    if (startWait()) o.startWait = startWait();
     o.settingsPages = true; // no switch: the two buttons have no other use there
     if (S.printHold) o.printHold = true;
     if (S.plainPrintMessages) o.plainPrintMessages = true;
@@ -336,7 +343,7 @@
   }
   function imageCard(id, label, w, hh) {
     const f = pickImage(id, w, hh), bytes = S.images[id] || (S.themed && id < 20 ? null : base.resourceBytes(id));
-    const src = bytes ? jpegUrl(bytes) : paint(320, 240, (x) => K.theme[id === P.res.boot ? 'boot' : 'shutdown'](x, word(id === P.res.boot ? 'boot' : 'shutdown'))).canvas.toDataURL();
+    const src = bytes ? jpegUrl(bytes) : paint(320, 240, (x) => (id === P.res.boot ? drawBoot(x) : K.theme.shutdown(x, word('shutdown')))).canvas.toDataURL();
     return h('figure', {}, h('img', { src, alt: label, loading: 'lazy' }), h('figcaption', {}, label), f,
       h('button', { type: 'button', onclick: () => f.click() }, L('Ersetzen', 'Replace')), S.images[id] && h('button', { type: 'button', onclick: () => { delete S.images[id]; changed(); } }, L('Zurücksetzen', 'Reset')));
   }
@@ -400,10 +407,19 @@
       toggle('font', L('Runde Schrift', 'Round font'), 'settings', L('Freundlichere Buchstaben in allen Texten (Poppins).', 'Friendlier letters in all texts (Poppins).'))];
   }
   function powerArea() {
-    return [startRow(), S.themed && [
-      field(L('Name des Kindes', 'Name of the child'), S.childName, (v) => { S.childName = v.trim(); preview = 'boot'; }, 16, L('Freiwillig. Die Kamera begrüßt dein Kind dann mit Namen.', 'Optional. The camera then greets your child by name.')),
-      S.childName && toggle('nameOff', L('Name auch beim Ausschalten', 'Name also when switching off'), 'shutdown'),
-      field(L('Text beim Einschalten', 'Power-on text'), word('boot'), (v) => { setWord('boot')(v); preview = 'boot'; }, 24), field(L('Text beim Ausschalten', 'Power-off text'), word('shutdown'), (v) => { setWord('shutdown')(v); preview = 'shutdown'; }, 24), field(L('Text bei leerem Akku', 'Low battery text'), word('lowBattery'), (v) => { setWord('lowBattery')(v); preview = 'lowBattery'; }, 24)],
+    const lost = S.bootText === 'lost', boot = (set) => (v) => { set(v.trim()); preview = 'boot'; };
+    const childName = [(!lost || S.nameOff) && field(L('Name des Kindes', 'Name of the child'), S.childName, (v) => { S.childName = v.trim(); preview = lost ? 'shutdown' : 'boot'; }, 16, lost ? L('Freiwillig. Die Kamera verabschiedet sich dann mit Namen.', 'Optional. The camera then says goodbye by name.') : L('Freiwillig. Die Kamera begrüßt dein Kind dann mit Namen.', 'Optional. The camera then greets your child by name.')),
+      S.childName && toggle('nameOff', L('Name auch beim Ausschalten', 'Name also when switching off'), 'shutdown')];
+    return [S.themed && [
+      h('div', { className: 'set', 'data-title': L('Text im Startbild', 'Text in the start picture') }, h('div', { className: 'set-head' }, h('b', {}, L('Text im Startbild', 'Text in the start picture')), h('div', { className: 'lang', role: 'group', 'aria-label': L('Text im Startbild', 'Text in the start picture') }, [['greeting', L('Begrüßung', 'Greeting')], ['lost', 'Lost & Found']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(S.bootText === k), onclick: () => { S.bootText = k; preview = 'boot'; changed(); } }, t)))),
+        h('p', {}, lost ? L('Zeigt einen Kontakt, falls die Kamera verloren geht.', 'Shows a contact in case the camera gets lost.') : L('Begrüßt dein Kind, auf Wunsch mit Namen.', 'Greets your child, by name if you like.'))),
+      lost && S.images[P.res.boot] && h('p', { className: 'set', role: 'status' }, L('Du verwendest ein eigenes Startbild. Darauf erscheint dieser Text nicht. Setze das Bild unten zurück oder schreib den Kontakt selbst ins Bild.', 'You use your own start picture. This text does not appear on it. Reset the picture below or write the contact into your picture.')),
+      !lost && [...childName, field(L('Text beim Einschalten', 'Power-on text'), word('boot'), (v) => { setWord('boot')(v); preview = 'boot'; }, 24)],
+      lost && [field(L('Überschrift', 'Heading'), lostTitle(), boot((v) => { S.lostTitle = v === LOST[S.defaults.language] ? '' : v; }), 30),
+        field(L('Kontakt', 'Contact'), S.lostContact, boot((v) => { S.lostContact = v; }), 30, L('Zum Beispiel die Telefonnummer der Eltern. Jeder, der die Kamera einschaltet, kann sie lesen. Sie steht auch in der fertigen Datei.', 'For example the phone number of the parents. Everyone who switches the camera on can read it. It is also part of the finished file.'))]],
+      row(L('Startbild länger zeigen', 'Show the start picture longer'), select([0, 2, 3, 5].map((n) => [String(n), n ? L(`${n} Sekunden`, `${n} seconds`) : L('Aus', 'Off')]), String(startWait()), (v) => { S.startWait = +v; }), L('Die Kamera ist dann entsprechend später bereit.', 'The camera is ready that much later.')),
+      startRow(), S.themed && [
+      lost && childName, field(L('Text beim Ausschalten', 'Power-off text'), word('shutdown'), (v) => { setWord('shutdown')(v); preview = 'shutdown'; }, 24), field(L('Text bei leerem Akku', 'Low battery text'), word('lowBattery'), (v) => { setWord('lowBattery')(v); preview = 'lowBattery'; }, 24)],
       row(L('Ladeanimation', 'Charging animation'), select([[4, L('wie im Original', 'as in the original')], [2, L('ruhig, halb so schnell', 'calm, half speed')]], S.chargeStep, (v) => { S.chargeStep = +v; preview = 'charge'; })),
       h('div', { className: 'set', 'data-title': L('Eigene Bilder', 'Your own images') }, h('h3', {}, L('Eigene Bilder', 'Your own images')), h('p', {}, L('Werden automatisch zugeschnitten und verkleinert.', 'They are cropped and resized automatically.')),
         h('div', { className: 'images' }, imageCard(P.res.boot, L('Einschalten', 'Power on'), 320, 240), imageCard(P.res.shutdown, L('Ausschalten', 'Power off'), 320, 240)))];

@@ -246,5 +246,11 @@
   };
   // The other designs (designs.js) draw these screens themselves; symbols, charging and music display are the same everywhere.
   for (const k of ['menu', 'boot', 'shutdown', 'lowBattery', 'usb', 'webcam', 'cardHint', 'settingsLight']) { const calm = K.theme[k]; K.theme[k] = (...a) => (design ? design[k] : calm)(...a); }
+  /** Start picture with a card for whoever finds the camera: the picture moves up, its lowest row fills the gap */
+  K.theme.lostFound = (x, title, contact) => {
+    K.theme.boot(x, ''); x.drawImage(x.canvas, 0, 34, 320, 206, 0, 0, 320, 206); x.imageSmoothingEnabled = false; x.drawImage(x.canvas, 0, 204, 320, 1, 0, 205, 320, 35); x.imageSmoothingEnabled = true;
+    rr(x, 10, 146, 300, 84, 14); x.fillStyle = '#fffdf8'; x.fill(); x.lineWidth = 3; x.strokeStyle = '#3b4552'; x.stroke();
+    text(x, title, 160, contact ? 174 : 196, 20, '#3b4552', 280); if (contact) text(x, contact, 160, 214, 36, '#b3432f', 280);
+  };
   const calmTiles = K.theme.menuTiles; K.theme.menuTiles = (n) => (design ? design.tiles : calmTiles)(n);
 })(globalThis.KidCam = globalThis.KidCam || {});

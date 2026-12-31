@@ -609,3 +609,16 @@ test('the web page loads every file with the current version', () => {
   assert.ok(files.length > 5); for (const f of files) assert.ok(f.endsWith(`?v=${K.version}`), f);
   assert.strictEqual(require('../package.json').version, `${K.version}.0`);
 });
+test('start picture: stays longer only when switching on, after its sound (camera code, simulated)', opt, () => {
+  const L = 0x6000000, q = P.startWait, names = { 0x39cd4: 'picture', 0x30178: 'wait', 0x3a084: 'sound' };
+  const run = (fw, sound, wait, kind) => { const s = new Sim(fw, [L + 0x429a0, L + 0x42a70], { [L + 0x4c1ac]: [6] }); s.call(L + 0x429a0, sound, wait, kind); return s.log.filter(([a]) => names[a - L]).map(([a, v]) => `${names[a - L]} ${v}`); };
+  for (const seconds of [2, 3, 5]) {
+    const fw = K.build(orig, P, { startWait: seconds });
+    assert.deepStrictEqual(run(orig, 1, 0, 1), ['picture 15', 'wait 50', 'sound 1']);
+    assert.deepStrictEqual(run(fw, 1, 0, 1), ['picture 15', 'wait 50', 'sound 1', `wait ${seconds * 1000}`]);
+    assert.deepStrictEqual(run(fw, 0, 0, 1), ['picture 15', 'wait 50', `wait ${seconds * 1000}`]); // without sound
+    for (const other of [[1, 1, 0], [0, 0, 0], [0, 0, 2]]) assert.deepStrictEqual(run(fw, ...other), run(orig, ...other)); // power off, empty battery
+    const changed = Array.from(fw.keys()).filter((i) => fw[i] !== orig[i] && (i < P.timestamp || i >= P.timestamp + 4)); assert.ok(changed.every((i) => i >= q.base && i < q.base + q.patch.length * 4));
+  }
+  for (const bad of [-1, 11, NaN]) assert.throws(() => new K.Firmware(orig, P).setStartWait(bad), /invalid time/);
+});
