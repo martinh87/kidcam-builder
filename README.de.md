@@ -2,7 +2,8 @@
 
 [English](README.md) · **Deutsch**
 
-Macht aus einer Kinder-Sofortbildkamera mit Thermodruck eine freundliche, einfache Kamera für Kinder. Du entscheidest, wie viel sie kann: nur das Nötigste oder Expertenmodi mit Effekten, Bilderrahmen und mehr.
+Macht aus einer Kinder-Sofortbildkamera mit Thermodruck eine freundliche, einfache Kamera für Kinder. Mit Ausmalbildern, Labyrinthen und einer Taschenlampe.
+Du entscheidest, wie viel sie kann: nur das Nötigste oder Expertenmodi mit Effekten, Bilderrahmen und mehr.
 Du öffnest deine Firmware-Datei im Browser, änderst, was du möchtest, und lädst eine neue Datei herunter. Nichts wird hochgeladen, nichts muss installiert werden.
 
 **[KidCam Firmware Builder öffnen](https://martinh87.github.io/kidcam-builder/)**
@@ -30,17 +31,28 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 
 ### Die Apps
 
-![Acht Bildschirme: Foto mit Bilderrahmen, Meine Bilder, Video, Musik, Liederliste, Ausmalen, Labyrinth und Hauptmenü](docs/images/apps-de.png)
+![Neun Bildschirme: Foto mit Bilderrahmen, Meine Bilder, Video, Musik, Liederliste, Ausmalen, Labyrinth, Taschenlampe und Hauptmenü](docs/images/apps-de.png)
 
 - **Foto:** aufgeräumtes Display, Blitz und Zoom auf den Richtungstasten. Im Expertenmodus Bilderrahmen im Live-Bild, im Foto und auf dem Ausdruck, mitgeliefert oder eigene.
-- **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück. Auch der Auslöser führt zurück zur Kamera.
+- **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück. Wer dort den Auslöser drückt, kommt sofort zur Kamera; erst der nächste Druck macht ein Foto.
 - **Video:** einfache Ansicht mit Licht, Zeit und Akku. Im Expertenmodus Zeitlupe, Zeitraffer und Effekte mit Namen.
 - **Musik:** spielt MP3-Dateien von der SD-Karte. Große Knöpfe, Titel, Lautstärke und Zeit, dazu eine Liederliste, die das laufende Lied markiert.
 - **Ausmalen:** Bilder zum Ausdrucken und Ausmalen, fest in der Kamera oder auf der SD-Karte, in zufälliger Reihenfolge. 36 Bilder sind dabei.
 - **Labyrinth:** Die Kamera erfindet immer neue Labyrinthe zum Ausdrucken. Drei Stufen, als Sterne angezeigt, und acht Bildpaare wie Hund und Knochen.
-- **Taschenlampe:** OK schaltet das weiße Licht der Kamera ein und aus. Es ist nicht sehr hell, hilft aber in dunklen Räumen. Der Bildschirm ist dabei gedimmt, und nach fünf Minuten geht das Licht von selbst aus.
+- **Taschenlampe:** macht aus dem weißen Licht der Kamera eine kleine Lampe.
 
-Ein kleines Symbol oben links zeigt, welche App offen ist.
+Ein kleines Symbol oben links zeigt, welche App offen ist. Nur die Taschenlampe zeigt keines.
+
+### Taschenlampe
+
+![Die Taschenlampe in den fünf Designs, oben schlafend mit ausgeschaltetem Licht, unten wach mit eingeschaltetem Licht](docs/images/torch-de.png)
+
+- OK schaltet das Licht ein und aus. Die Figur auf dem Bildschirm schläft, solange es aus ist.
+- Der Bildschirm ist auf die niedrigste Helligkeit gedimmt und blendet nicht. Nach dem Verlassen gilt wieder die eingestellte Helligkeit.
+- Nach fünf Minuten geht das Licht von selbst aus, ebenso beim Verlassen. Solange es leuchtet, schaltet sich die Kamera nicht ab.
+- Die Zurück-Taste führt ins Hauptmenü, der Auslöser direkt zur Kamera.
+
+Das Licht ist nicht sehr hell, hilft aber in dunklen Räumen. Du nimmst die Taschenlampe im Bereich „Hauptmenü“ auf.
 
 ### Fünf Designs
 
@@ -75,7 +87,7 @@ Auf Wunsch startet die Kamera nach dem Startbild gleich im Fotomodus statt im Ha
 
 ### Für Größere: KidCam Pro
 
-[KidCam Pro](https://martinh87.github.io/kidcam-pro/) ist ein eigenes Projekt für dieselbe Kamera, mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs.
+[KidCam Pro](https://martinh87.github.io/kidcam-pro/) ist ein eigenes Projekt für dieselbe Kamera, mit allen Foto-, Video- und Musikfunktionen und drei eigenen Designs. Beide Programme haben seit 2.0 dieselbe Versionsnummer.
 
 ## Unterstützte Kamera
 
@@ -128,7 +140,7 @@ Alles läuft auf deinem Gerät. Eine Datei aus dem Builder enthält deine Einste
 
 ## Stand
 
-Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs, fünf Einträge im Hauptmenü und das länger angezeigte Startbild (1.38).
+Auf einer echten Kamera getestet: alle Funktionen bis Version 1.32, die fünf Designs, fünf Einträge im Hauptmenü, das länger angezeigte Startbild (1.38), die Taschenlampe im ruhigen Design und der Wechsel zur Kamera mit dem Auslöser (2.1).
 
 Noch nicht von Muttersprachlern geprüft: die französischen, italienischen und spanischen Meldungen.
 

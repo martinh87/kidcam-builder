@@ -52,6 +52,13 @@ Holding the back button uses this (`tests/quick-view.s`): it calls the original 
 The window layout at `0x11739c` has 26 entries of 40 bytes; elements that are left out are ignored by the program.
 The layout of the picture window at `0x116810` has 17 elements: 0 mode, 1 SD card, 2 its size, 3 file name, 4 counter, 5-7 progress and times of a video, 8 play, 9 image size, 10 battery, 11 speed, 12 volume, 13 printer, 14-16 print message. Hidden elements are still painted (transparent) in the order of the list, so 14 wipes the middle of the screen: the play button has to be the last element. The date is part of the photo itself.
 
+## Shutter button in the pictures, flashlight
+
+The original picture window ignores the shutter button. Its message table has no room, so the builder writes a longer copy to `0x53060` and the handler to `0x53000` (`tests/shutter.s`). Like the held back button, it calls the original back handler (`0x5eb28`) and then changes the next task to 4.
+Tasks are registered at startup with `0x4a200` (r3 = number, r4 = { name, 0, open, close, idle }). Number 7 is free; the flashlight uses it (`tests/torch.s` at `0x52200`, hooked into the last registration at `0x4a384`). Both places are unreachable game code.
+The white light is port 3, bit 7: `0x6160` (r3 = 3, r4 = 128, r5 = 1 on, 0 off). It has no brightness levels. `0x4c90c` (r3 = 1 to 8, r4 = 8) sets the brightness of the display without changing the setting (key `0x19`), `0x4ba1c` (r3 = 1) restarts the time until the camera switches itself off.
+The two pictures are resources 54 (off) and 55 (on), which belonged to a game that no menu can open.
+
 ## Sounds
 
 Resources 0-7 are WAV files (PCM, mono, 16 bit): 0 shutter, 1 power on, 2 power off, 3 key click and countdown, 4 music that is repeated while the main menu is open.

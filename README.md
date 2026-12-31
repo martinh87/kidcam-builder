@@ -2,7 +2,8 @@
 
 **English** · [Deutsch](README.de.md)
 
-Turns a kids' thermal print camera into a friendly, simple camera for children. You decide how much it can do: only the basics, or expert modes with effects, picture frames and more.
+Turns a kids' thermal print camera into a friendly, simple camera for children. With coloring pages, mazes and a flashlight.
+You decide how much it can do: only the basics, or expert modes with effects, picture frames and more.
 You open your firmware file in the browser, change what you like and download a new file. Nothing is uploaded, nothing has to be installed.
 
 **[Open the KidCam Firmware Builder](https://martinh87.github.io/kidcam-builder/)**
@@ -30,17 +31,28 @@ Many functions can be switched off or on one by one, so the camera can grow with
 
 ### The apps
 
-![Eight screens: photo with picture frame, my pictures, video, music, list of songs, coloring, maze and main menu](docs/images/apps-en.png)
+![Nine screens: photo with picture frame, my pictures, video, music, list of songs, coloring, maze, flashlight and main menu](docs/images/apps-en.png)
 
 - **Photo:** clean display, flash and zoom on the arrow buttons. In expert mode, picture frames in the live view, in the photo and on the print, included or your own.
-- **My pictures:** only counter and battery, videos have a large, round play button. Hold the back button to jump from the photo mode to the latest picture and back. The shutter button also leads back to the camera.
+- **My pictures:** only counter and battery, videos have a large, round play button. Hold the back button to jump from the photo mode to the latest picture and back. Pressing the shutter button there leads straight to the camera; only the next press takes a photo.
 - **Video:** simple display with light, time and battery. In expert mode, slow motion, time lapse and effects with their names.
 - **Music:** plays MP3 files from the SD card. Large buttons, title, volume and time, and a list of songs that marks the current one.
 - **Coloring:** pictures to print and color, built into the camera or on the SD card, in random order. 36 pages are included.
 - **Maze:** the camera makes up new mazes to print, again and again. Three levels shown as stars, and eight picture pairs such as dog and bone.
-- **Flashlight:** OK turns the white light of the camera on and off. It is not very bright, but it helps in dark rooms. The display is dimmed meanwhile, and the light goes off by itself after five minutes.
+- **Flashlight:** turns the white light of the camera into a small lamp.
 
-A small symbol at the top left shows which app is open.
+A small symbol at the top left shows which app is open. Only the flashlight has none.
+
+### Flashlight
+
+![The flashlight in the five designs, above asleep with the light off, below awake with the light on](docs/images/torch-en.png)
+
+- OK turns the light on and off. The figure on the display sleeps while it is off.
+- The display is dimmed to its lowest brightness so that it does not dazzle. When you leave, the brightness from the settings returns.
+- The light goes off by itself after five minutes, and also when you leave. While it is on, the camera does not switch itself off.
+- The back button leads to the main menu, the shutter button straight to the camera.
+
+The light is not very bright, but it helps in dark rooms. You add the flashlight in the area "Main menu".
 
 ### Five designs
 
@@ -75,7 +87,7 @@ If you like, the camera starts right in the photo mode after the start picture i
 
 ### For older kids and adults: KidCam Pro
 
-[KidCam Pro](https://martinh87.github.io/kidcam-pro/) is a separate project for the same camera, with all photo, video and music functions and three designs of its own.
+[KidCam Pro](https://martinh87.github.io/kidcam-pro/) is a separate project for the same camera, with all photo, video and music functions and three designs of its own. Since 2.0 both programs share the same version number.
 
 ## Supported camera
 
@@ -128,7 +140,7 @@ Everything runs on your device. A file made with the builder contains your setti
 
 ## Status
 
-Tested on a real camera: all functions up to version 1.32, the five designs, five entries in the main menu and the start picture that stays longer (1.38).
+Tested on a real camera: all functions up to version 1.32, the five designs, five entries in the main menu, the start picture that stays longer (1.38), the flashlight in the calm design and the change to the camera with the shutter button (2.1).
 
 Not yet checked by native speakers: the French, Italian and Spanish camera messages.
 
@@ -139,6 +151,7 @@ There are no dependencies. The tests need Node.js:
 ```sh
 npm test                                        # tests without firmware
 KIDCAM_FIRMWARE=/path/to/H10.bin npm test       # all tests
+node tools/pictures.mjs /path/to/H10.bin        # pictures of this README (Edge or Chrome)
 ```
 
 | Path | Content |
