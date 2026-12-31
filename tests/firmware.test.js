@@ -137,6 +137,60 @@ test('quick view: hold the back button in photo mode and in the pictures (simula
   assert.deepStrictEqual(run(hold('photo', 5000, 6500), true, 0), []);
   assert.deepStrictEqual(run(hold('photo', 0xffffff00, 0xffffff00 + 900).map(([w, t, x]) => [w, t >>> 0, x])), toView); // clock overflow
 });
+/** Jumps and pointers from outside the games into a replaced area */
+const unused = (from, to) => {
+  const base = new K.Firmware(orig, P), D = P.versionWindow.runDelta, into = (a) => a >= from && a < to, found = [];
+  for (let o = 0x2e00; o < 0x82000; o += 4) { const w = base.u32(o); if ([0, 1, 3, 4].includes(w >>> 26) && into(o + ((w << 6) >> 4)) && !(o >= 0x4dca4 && o < 0x56278)) found.push(o); }
+  for (let o = 0x82000; o < 0x15a200; o += 4) if (into(base.u32(o) - D) && base.u32(o) % 4 === 0 && !(o >= 0x91cec && o < 0x91e60)) found.push(o);
+  return found;
+};
+test('shutter button in "My pictures" leads to the photo mode (camera code, simulated)', opt, () => {
+  const q = P.photoKey, D = P.versionWindow.runDelta, R = 0x2000000, NEXT = 0x20984a8 + 72, end = q.table + (q.rows + 2) * 8, EXIT = 0x5eb28 + D, GOTO = 0x4a3e0 + D, base = new K.Firmware(orig, P);
+  assert.ok(q.base + q.patch.length * 4 <= q.table && end <= 0x53a00); assert.deepStrictEqual(unused(q.base, end), []);
+  for (const more of [{}, { quickView: true, simplePictures: true, askPrint: true, settingsPages: true }]) {
+    const fw = K.build(orig, P, { fixUmlauts: true, photoKey: true, ...more }), before = new K.Firmware(K.build(orig, P, { fixUmlauts: true, ...more }), P), v = new K.Firmware(fw, P), rows = v.messages(q.window, q.end).map((r) => r.slice(0, 2));
+    assert.deepStrictEqual(rows.slice(0, -1), before.messages(q.window, q.end).map((r) => r.slice(0, 2))); assert.strictEqual(rows.at(-1)[0], q.key); // all other buttons stay, also the held back button
+    const press = (state, type = 1, allowed = true) => { const s = new Sim(fw, [q.base + D, q.table + D], { [EXIT]: (r) => { assert.deepStrictEqual([r[3], r[4], s.rd(r[5])], [0x111, 1, 0]); if (allowed) s.wr(NEXT, 2); return 0; } }); s.alias = [R, 0x2092000, 0x6000000 - D]; s.wr(NEXT, 16); s.wr(EV, state); s.call(rows.at(-1)[1], 0x111, type, EV); return s.log; };
+    assert.deepStrictEqual(press(0), [[EXIT, 0x111, 1], [GOTO, 4, 0]]); assert.deepStrictEqual(press(0, 1, false), [[EXIT, 0x111, 1]]); // stays while printing
+    for (const [state, type] of [[1, 1], [2, 1], [0, 0]]) assert.deepStrictEqual(press(state, type), []);
+  }
+  assert.deepStrictEqual(K.build(orig, P, { photoKey: true }), orig); assert.ok(!base.messages(q.window, q.end).some(([k]) => k === q.key));
+});
+test('torch: light, five minutes, buttons (camera code, simulated)', opt, () => {
+  const q = P.torch, D = P.versionWindow.runDelta, R = 0x2000000, end = q.base + q.patch.length * 4, TABLE = 0x20984a8, run = (o) => o + D, [REG, TICK, PIN, PIC, AWAKE, GOTO, CLICK, LIGHT, CONFIG] = [0x4a200, 0x30158, 0x6160, 0x39cd4, 0x4ba1c, 0x4a3e0, 0x4babc, 0x4c90c, 0x66f58].map(run);
+  assert.ok(end <= P.photoKey.base); assert.deepStrictEqual(unused(q.base, end), []);
+  const torch = [plain(320, 240), K.encodeJpeg(new Uint8ClampedArray(320 * 240 * 4).fill(90), 320, 240, 80)], pages = [1, 2].map(() => plain(640, 360)), menu = ['photo', 'gallery', 'torch', 'settings'];
+  for (const more of [{}, { coloring: { pages, shuffle: true } }, { coloring: { pages, shuffle: false }, mainMenu: ['maze', 'torch', 'photo', 'gallery', 'coloring', 'settings'], quickView: true, photoKey: true, settingsPages: true }]) {
+    const fw = K.build(orig, P, { mainMenu: menu, torch, ...more }), v = new K.Firmware(fw, P); let now = 0, level = null, display = 6;
+    assert.deepStrictEqual([v.resourceBytes(q.off), v.resourceBytes(q.on)], torch); v.pools(); // the free area is still clean
+    const list = more.mainMenu || menu; assert.strictEqual(v.u32(P.mainMenu.table + list.indexOf('torch') * 8 + 4), 7);
+    const s = new Sim(fw, [run(q.base), run(q.task)], { [TICK]: () => now, [PIN]: (r) => { assert.deepStrictEqual([r[3], r[4]], [3, 128]); level = r[5]; return 0; }, [CONFIG]: (r) => { assert.strictEqual(r[3], P.defaults.brightness.key); return 6; }, [LIGHT]: (r) => { assert.strictEqual(r[4], 8); display = r[3]; return 0; } }); s.alias = [R, 0x2092000, 0x6000000 - D];
+    const call = (pc, ...a) => { s.log = []; s.call(pc, ...a); return s.log.filter(([f]) => f !== TICK && f !== PIN); }, shown = (log) => log.filter(([f]) => f === PIC).map((l) => l[1]), goes = (log) => log.filter(([f]) => f === GOTO).map((l) => l[1]);
+    const jal = v.u32(q.hook); assert.strictEqual(q.hook + ((jal << 6) >> 4), q.base); assert.deepStrictEqual(call(run(q.hook + ((jal << 6) >> 4)), 13, 0x208fab4), [[REG, 13, 0x208fab4]]);
+    const task = s.rd(TABLE + 28); assert.strictEqual(task, run(q.task)); const [name, , open, close, idle] = [0, 4, 8, 12, 16].map((o) => s.rd(task + o)); assert.strictEqual(String.fromCharCode(...[0, 1, 2, 3, 4].map((i) => s.rb(name + i))), 'Torch');
+    const table = s.rd(run(q.task) + 20), keys = {}; for (let o = table; s.rd(o) !== 0x23; o += 8) keys[s.rd(o)] = s.rd(o + 4); assert.deepStrictEqual(Object.keys(keys).map(Number), [9, 10, 0x13, 0x1a, 0x1c]);
+    const old = new K.Firmware(orig, P).messages(0x928f0, 0x23); for (const k of [9, 10]) assert.strictEqual(keys[k], old.find(([m]) => m === k)[1]);
+    const press = (k, state = 0, type = 1) => { s.wr(EV, state); return call(keys[k], 0x111, type, EV); };
+    let log; now = 0xfffff000; log = call(open); assert.deepStrictEqual(shown(log), [q.off]); assert.ok(log.findIndex(([f]) => f === LIGHT) < log.findIndex(([f]) => f === PIC)); assert.deepStrictEqual([level, display], [0, 1]); // dimmed before the picture appears
+    assert.deepStrictEqual(call(idle), []); // dark at first, the camera may switch itself off
+    for (const [state, type] of [[1, 1], [2, 1], [0, 0]]) for (const k of [0x13, 0x1a, 0x1c]) assert.deepStrictEqual(press(k, state, type), []);
+    log = press(0x13); assert.deepStrictEqual(shown(log), [q.on]); assert.ok(log.some(([f]) => f === CLICK)); assert.strictEqual(level, 1);
+    now = (now + 299999) >>> 0; assert.deepStrictEqual(call(idle), [[AWAKE, 1, run(q.task) + 92]].map(([f, a]) => [f, a, s.log.find((l) => l[0] === f)[2]])); assert.strictEqual(level, 1); // the counter of the camera starts again at 0 in between
+    now = (now + 1) >>> 0; assert.deepStrictEqual(shown(call(idle)), [q.off]); assert.strictEqual(level, 0); assert.deepStrictEqual(call(idle), []);
+    press(0x13); assert.strictEqual(level, 1); assert.deepStrictEqual(shown(press(0x13)), [q.off]); assert.strictEqual(level, 0);
+    for (const [k, to] of [[0x1a, 2], [0x1c, 4]]) { press(0x13); assert.deepStrictEqual(goes(press(k)), [to]); assert.strictEqual(display, 1); call(close); assert.deepStrictEqual([level, display], [0, 6]); assert.deepStrictEqual(call(idle), []); call(open); }
+  }
+  assert.throws(() => K.build(orig, P, { mainMenu: menu })); assert.throws(() => K.build(orig, P, { mainMenu: menu, torch: [plain(640, 360), torch[1]] }));
+  assert.strictEqual(new K.Firmware(K.build(orig, P, { mainMenu: ['photo', 'settings'] }), P).u32(q.hook), new K.Firmware(orig, P).u32(q.hook)); // not in the menu: no change
+});
+test('torch: such a file can be opened and changed again', opt, async () => {
+  const torch = [plain(320, 240), plain(320, 240)], pages = [plain(640, 360)], opts = { mainMenu: ['photo', 'torch', 'settings'], torch, photoKey: true, quickView: true, project: { a: 1 }, timestamp: 5 };
+  for (const [first, second] of [[{ coloring: { pages, shuffle: true } }, {}], [{}, { coloring: { pages, shuffle: true } }]]) {
+    const a = await K.open(K.build(orig, P, { ...opts, ...first })), b = K.build(a.base, P, { ...opts, ...second }), v = new K.Firmware(b, P); assert.deepStrictEqual([v.resourceBytes(54), v.resourceBytes(55)], torch); await K.open(b);
+    const none = K.build((await K.open(b)).base, P, { ...opts, mainMenu: ['photo', 'settings'], torch: undefined }); assert.strictEqual(new K.Firmware(none, P).u32(P.torch.hook), new K.Firmware(orig, P).u32(P.torch.hook)); await K.open(none);
+    const old = await K.open(K.build(orig, P, { mainMenu: ['photo', 'settings'], project: {}, ...first })); K.build(old.base, P, { ...opts, ...second });
+  }
+});
 test('settings: left and right turn the page (camera code, simulated)', opt, () => {
   const q = P.pagesStart, D = P.versionWindow.runDelta, L = 0x6000000, R = 0x2000000, base = new K.Firmware(orig, P), end = q.table + (q.rows + 3) * 8;
   { // nothing outside this code jumps or points into the replaced area

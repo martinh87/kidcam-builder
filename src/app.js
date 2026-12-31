@@ -11,7 +11,7 @@
     e.append(...kids.flat(3).filter((x) => x != null && x !== false && x !== undefined)); return e;
   };
   const NAMES = {
-    photo: ['Foto', 'Photo'], video: ['Video', 'Video'], music: ['Musik', 'Music'], gallery: ['Meine Bilder', 'My pictures'], coloring: ['Ausmalen', 'Coloring'], settings: ['Einstellungen', 'Settings'], maze: ['Labyrinth', 'Maze'],
+    photo: ['Foto', 'Photo'], video: ['Video', 'Video'], music: ['Musik', 'Music'], gallery: ['Meine Bilder', 'My pictures'], coloring: ['Ausmalen', 'Coloring'], settings: ['Einstellungen', 'Settings'], torch: ['Taschenlampe', 'Flashlight'], maze: ['Labyrinth', 'Maze'],
     quality: ['Bildqualität', 'Image quality'], resolution: ['Videoauflösung', 'Video resolution'], printMode: ['Druckmodus', 'Print mode'], density: ['Druckstärke', 'Print density'], timer: ['Selbstauslöser', 'Self-timer'],
     burst: ['Serienbild', 'Burst'], loop: ['Endlosaufnahme', 'Loop recording'], dateStamp: ['Datum im Bild', 'Date stamp'], volume: ['Lautstärke', 'Volume'], brightness: ['Helligkeit', 'Brightness'], clock: ['Uhrzeit', 'Clock'],
     autoOff: ['Automatisch ausschalten', 'Auto power-off'], language: ['Sprache', 'Language'], screenSaver: ['Bildschirmschoner', 'Screen saver'], format: ['Speicher formatieren', 'Format storage'], reset: ['Zurücksetzen', 'Factory reset'], version: ['Version', 'Version'], flash: ['Blitz', 'Flash'], askPrint: ['Vor Druck fragen', 'Ask before printing'],
@@ -39,12 +39,12 @@
 
   // Words inside our images, by camera language
   const CAPTIONS = [
-    { photo: 'Photo', video: 'Video', music: 'Music', gallery: 'My pictures', coloring: 'Coloring', settings: 'Settings', maze: 'Maze', boot: 'Hello!', shutdown: 'See you!', lowBattery: 'Please charge me', usb: 'Connected to computer', webcam: 'Webcam', noPages: 'No pictures on the SD card' },
-    { photo: '拍照', video: '录像', music: '音乐', gallery: '我的照片', coloring: '涂色', settings: '设置', maze: '迷宫', boot: '你好！', shutdown: '再见！', lowBattery: '请充电', usb: '已连接电脑', webcam: '摄像头', noPages: 'SD 卡上没有图片' },
-    { photo: 'Photo', video: 'Vidéo', music: 'Musique', gallery: 'Mes images', coloring: 'Coloriage', settings: 'Réglages', maze: 'Labyrinthe', boot: 'Bonjour !', shutdown: 'À bientôt !', lowBattery: 'À recharger', usb: 'Connecté à l’ordinateur', webcam: 'Webcam', noPages: 'Aucune image sur la carte SD' },
-    { photo: 'Foto', video: 'Video', music: 'Musik', gallery: 'Meine Bilder', coloring: 'Ausmalen', settings: 'Einstellungen', maze: 'Labyrinth', boot: 'Hallo!', shutdown: 'Bis bald!', lowBattery: 'Bitte aufladen', usb: 'Mit dem Computer verbunden', webcam: 'Webcam', noPages: 'Keine Bilder auf der SD-Karte' },
-    { photo: 'Foto', video: 'Video', music: 'Musica', gallery: 'Le mie foto', coloring: 'Colorare', settings: 'Impostazioni', maze: 'Labirinto', boot: 'Ciao!', shutdown: 'A presto!', lowBattery: 'Da ricaricare', usb: 'Collegata al computer', webcam: 'Webcam', noPages: 'Nessuna immagine sulla scheda SD' },
-    { photo: 'Foto', video: 'Vídeo', music: 'Música', gallery: 'Mis fotos', coloring: 'Colorear', settings: 'Ajustes', maze: 'Laberinto', boot: '¡Hola!', shutdown: '¡Hasta pronto!', lowBattery: 'Hay que cargarla', usb: 'Conectada al ordenador', webcam: 'Webcam', noPages: 'No hay dibujos en la tarjeta SD' },
+    { photo: 'Photo', video: 'Video', music: 'Music', gallery: 'My pictures', coloring: 'Coloring', settings: 'Settings', torch: 'Flashlight', maze: 'Maze', boot: 'Hello!', shutdown: 'See you!', lowBattery: 'Please charge me', usb: 'Connected to computer', webcam: 'Webcam', noPages: 'No pictures on the SD card' },
+    { photo: '拍照', video: '录像', music: '音乐', gallery: '我的照片', coloring: '涂色', settings: '设置', torch: '手电筒', maze: '迷宫', boot: '你好！', shutdown: '再见！', lowBattery: '请充电', usb: '已连接电脑', webcam: '摄像头', noPages: 'SD 卡上没有图片' },
+    { photo: 'Photo', video: 'Vidéo', music: 'Musique', gallery: 'Mes images', coloring: 'Coloriage', settings: 'Réglages', torch: 'Lampe', maze: 'Labyrinthe', boot: 'Bonjour !', shutdown: 'À bientôt !', lowBattery: 'À recharger', usb: 'Connecté à l’ordinateur', webcam: 'Webcam', noPages: 'Aucune image sur la carte SD' },
+    { photo: 'Foto', video: 'Video', music: 'Musik', gallery: 'Meine Bilder', coloring: 'Ausmalen', settings: 'Einstellungen', torch: 'Taschenlampe', maze: 'Labyrinth', boot: 'Hallo!', shutdown: 'Bis bald!', lowBattery: 'Bitte aufladen', usb: 'Mit dem Computer verbunden', webcam: 'Webcam', noPages: 'Keine Bilder auf der SD-Karte' },
+    { photo: 'Foto', video: 'Video', music: 'Musica', gallery: 'Le mie foto', coloring: 'Colorare', settings: 'Impostazioni', torch: 'Torcia', maze: 'Labirinto', boot: 'Ciao!', shutdown: 'A presto!', lowBattery: 'Da ricaricare', usb: 'Collegata al computer', webcam: 'Webcam', noPages: 'Nessuna immagine sulla scheda SD' },
+    { photo: 'Foto', video: 'Vídeo', music: 'Música', gallery: 'Mis fotos', coloring: 'Colorear', settings: 'Ajustes', torch: 'Linterna', maze: 'Laberinto', boot: '¡Hola!', shutdown: '¡Hasta pronto!', lowBattery: 'Hay que cargarla', usb: 'Conectada al ordenador', webcam: 'Webcam', noPages: 'No hay dibujos en la tarjeta SD' },
   ];
   /** own text or the word in the camera language */
   const word = (k) => S.words[k] || withName(k, CAPTIONS[S.defaults.language][k]);
@@ -111,12 +111,13 @@
   function options() {
     K.theme.use(S);
     const o = { images: {}, defaults: {}, texts: S.texts, fixUmlauts: S.fixUmlauts, simplePhotoMode: S.simplePhotoMode };
-    const put = (id, draw) => { const x = paint(320, 240, draw); o.images[id] = K.encodeJpegToFit(x.getImageData(0, 0, 320, 240).data, 320, 240, 26000).jpeg; };
+    const jpeg = (draw) => K.encodeJpegToFit(paint(320, 240, draw).getImageData(0, 0, 320, 240).data, 320, 240, 26000).jpeg, put = (id, draw) => { o.images[id] = jpeg(draw); };
     if (S.menuChanged) {
       o.mainMenu = S.menu;
       K.menuEntries(P, S.menu).forEach(({ res }, i) => put(res, (x) => K.theme.menu(x, S.menu, labels(), i, S.menuColored)));
       put(P.res.menuIdle, (x) => K.theme.menu(x, S.menu, labels(), -1, S.menuColored));
       if (S.menuColored) o.steadyMenu = true;
+      if (inMenu('torch')) o.torch = [false, true].map((on) => jpeg((x) => K.theme.torch(x, on)));
     }
     if (S.themed) {
       put(P.res.boot, drawBoot);
@@ -151,7 +152,7 @@
     if (S.quickView) o.quickView = true;
     if (S.startInPhotoMode) o.startInPhotoMode = true;
     if (startWait()) o.startWait = startWait();
-    o.settingsPages = true; // no switch: the two buttons have no other use there
+    o.settingsPages = o.photoKey = true; // no switch: these buttons have no other use there
     if (S.printHold) o.printHold = true;
     if (S.plainPrintMessages) o.plainPrintMessages = true;
     if (S.simplePictures) { o.simplePictures = true; o.icons[P.pictures.play.icon] = symbol('mark', 0, ['appVideo', 'white'], 60); }
@@ -192,7 +193,7 @@
     }
   }
   /** What can be stepped through with the arrows below the preview */
-  const steps = () => (preview === 'gallery' ? 2 : preview === 'music' ? (S.simpleMusic ? 4 : 2) : preview === 'maze' ? 24 : preview === 'video' && S.simpleVideo && S.videoExpert ? 9 : preview === 'photo' && S.simplePhotoMode && S.photoExpert && S.frames.length ? S.frames.length + 1 : 0);
+  const steps = () => (preview === 'gallery' || preview === 'torch' ? 2 : preview === 'music' ? (S.simpleMusic ? 4 : 2) : preview === 'maze' ? 24 : preview === 'video' && S.simpleVideo && S.videoExpert ? 9 : preview === 'photo' && S.simplePhotoMode && S.photoExpert && S.frames.length ? S.frames.length + 1 : 0);
   let ticket = 0, drawing = Promise.resolve();
   /** One preview after the other, so that a slow older one never covers a newer one */
   function redraw() { const me = ++ticket; drawing = drawing.then(() => (me === ticket ? draw() : null)).catch(console.error); return drawing; }
@@ -211,6 +212,7 @@
     else if (preview === 'shutdown') await drawJpeg(fw.resourceBytes(P.res.shutdown));
     else if (preview === 'coloring') { const jpeg = S.coloring ? fw.coloringPage(page % Math.max(1, S.coloring.keep.length + S.coloring.own.length)) : fw.resourceBytes(P.coloring.first + page % P.coloring.count); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 240); await drawJpeg(jpeg, 320, 180, 30); drawWindow(fw, { descriptor: P.apps.coloring.descriptor, entry: 40, entries: 8 }, { 0: 0 }, {}); }
     else if (preview === 'maze') drawMaze(fw);
+    else if (preview === 'torch') await drawJpeg(fw.resourceBytes(page % 2 ? P.torch.on : P.torch.off));
     else if (preview === 'usb' || preview === 'lowBattery') await drawJpeg(fw.resourceBytes(P.res[preview]));
     else if (preview === 'charge') {
       const b = P.chargeBar; await drawJpeg(fw.resourceBytes(P.res.charge));
@@ -376,17 +378,18 @@
     music: { title: NAMES.music, lead: ['Spielt MP3-Dateien von der SD-Karte.', 'Plays MP3 files from the SD card.'], views: ['music', 'menu'], body: musicArea, app: true },
     coloring: { title: NAMES.coloring, lead: ['Bilder zum Ausdrucken und Ausmalen.', 'Pictures to print and color.'], views: ['coloring', 'menu'], body: coloringArea, app: true },
     maze: { title: NAMES.maze, lead: ['Die Kamera erfindet immer neue Labyrinthe zum Ausdrucken.', 'The camera makes up new mazes to print, again and again.'], views: ['maze', 'menu'], body: mazeArea, app: true },
+    torch: { title: NAMES.torch, lead: ['Das weiße Licht der Kamera als kleine Lampe im Dunkeln.', 'The white light of the camera as a small lamp in the dark.'], views: ['torch', 'menu'], body: torchArea, app: true },
     print: { title: ['Drucken', 'Printing'], lead: ['Wann und wie die Kamera druckt.', 'When and how the camera prints.'], views: ['photo', 'settings'], body: printArea },
     sounds: { title: ['Töne', 'Sounds'], lead: ['Eigene Töne als WAV oder MP3. Zu lange Töne werden gekürzt.', 'Your own sounds as WAV or MP3. Sounds that are too long are cut.'], views: ['menu'], body: soundRows },
     settings: { title: NAMES.settings, lead: ['Was man auf der Kamera selbst verstellen kann.', 'What can be changed on the camera itself.'], views: ['settings', 'menu'], body: settingsSection },
     texts: { title: ['Sprache und Texte', 'Language and texts'], lead: ['Die Sprache der Kamera und jeder einzelne Text.', 'The camera language and every single text.'], views: ['settings', 'menu'], body: textsArea },
     finish: { title: ['Fertigstellen', 'Finish'], lead: ['Firmware herunterladen und auf die Kamera spielen.', 'Download the firmware and install it on the camera.'], views: ['menu', 'photo', 'settings'], body: finishArea },
   };
-  const GROUPS = [[['Kamera', 'Camera'], ['look', 'power', 'menu']], [['Apps', 'Apps'], ['photo', 'gallery', 'video', 'music', 'coloring', 'maze']], [['Allgemein', 'General'], ['print', 'sounds', 'settings', 'texts']]];
+  const GROUPS = [[['Kamera', 'Camera'], ['look', 'power', 'menu']], [['Apps', 'Apps'], ['photo', 'gallery', 'video', 'music', 'coloring', 'maze', 'torch']], [['Allgemein', 'General'], ['print', 'sounds', 'settings', 'texts']]];
   let area = 'look';
-  const mazeReady = () => S.menuChanged && inMenu('maze');
+  const ready = (view) => !['maze', 'torch'].includes(view) || (S.menuChanged && inMenu(view)); // these two only exist in a changed menu
   function go(to, view) {
-    area = to; page = 0; preview = view || AREAS[to].views[0]; if (preview === 'maze' && !mazeReady()) preview = 'menu';
+    area = to; page = 0; preview = view || AREAS[to].views[0]; if (!ready(preview)) preview = 'menu';
     render(); const t = app.querySelector('.panel h2'); t.focus({ preventScroll: true });
     if (app.querySelector('.layout').getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
   }
@@ -455,6 +458,9 @@
   function mazeArea() {
     return [h('div', { className: 'set', 'data-title': L('Schwierigkeit', 'Difficulty') }, h('h3', {}, L('Schwierigkeit', 'Difficulty')), h('p', {}, L('Es gibt drei Stufen. Die Sterne unten auf dem Display zeigen, welche gerade gewählt ist. Einzustellen ist hier nichts.', 'There are three levels. The stars at the bottom of the display show the current one. There is nothing to set here.')))];
   }
+  function torchArea() {
+    return [h('div', { className: 'set', 'data-title': L('Licht', 'Light') }, h('h3', {}, L('Licht', 'Light')), h('p', {}, L('Es ist nicht sehr hell, hilft aber in dunklen Räumen. Nach fünf Minuten geht es von selbst aus, ebenso beim Verlassen. Der Bildschirm ist so lange auf die niedrigste Helligkeit gedimmt. Einzustellen ist hier nichts.', 'It is not very bright, but it helps in dark rooms. It goes off by itself after five minutes, and also when you leave. The display is dimmed to its lowest brightness meanwhile. There is nothing to set here.')))];
+  }
   function printArea() {
     return [
       row(name('printMode'), valueSelect('printMode'), L('Damit startet die Kamera. „Aus“ heißt: Es wird nicht automatisch gedruckt.', 'The camera starts with this. "Off" means: no automatic printing.')),
@@ -493,7 +499,8 @@
     const back = (held) => [L('Zurück', 'Back'), S.quickView ? L(`kurz: Hauptmenü, halten: ${held}`, `short: main menu, hold: ${held}`) : L('Hauptmenü', 'main menu')], up = '▲', down = '▼', side = '◀ ▶';
     return {
       photo: [...(S.simplePhotoMode ? [[up, L('Blitz an und aus', 'flash on and off')], [side, 'Zoom'], ...(S.photoExpert ? [[down, L('nächster Bilderrahmen', 'next picture frame')], [`${up} ${down}`, L('halten: Fotoeffekte', 'hold: photo effects')]] : [])] : []), back(name('gallery')), S.printHold && [L('Drucker', 'Printer'), L('halten: automatisch drucken an und aus', 'hold: automatic printing on and off')]],
-      gallery: [back(L('zurück zur Kamera', 'back to the camera'))],
+      gallery: [[L('Auslöser', 'Shutter'), L('zur Kamera', 'to the camera')], back(L('zurück zur Kamera', 'back to the camera'))],
+      torch: [['OK', L('Licht an und aus', 'light on and off')], [L('Auslöser', 'Shutter'), L('zur Kamera', 'to the camera')], [L('Zurück', 'Back'), L('Hauptmenü', 'main menu')]],
       video: S.simpleVideo && [[up, L('Licht an und aus', 'light on and off')], ...(S.videoExpert ? [[down, L('Zeitlupe, Zeitraffer, normal', 'slow motion, time lapse, normal')], [side, L('Effekt wählen', 'select an effect')]] : [])],
       music: S.simpleMusic && [['OK', L('Pause und weiter', 'pause and play')], [side, L('anderes Lied', 'other song')], [`${up} ${down}`, L('lauter und leiser', 'louder and quieter')], [L('Menü', 'Menu'), L('Liederliste', 'list of songs')]],
       settings: [[`${up} ${down}`, L('Eintrag wählen', 'select an entry')], [side, L('eine Seite zurück oder weiter', 'previous or next page')]],
@@ -685,8 +692,8 @@
     const tab = (id, label) => h('button', { type: 'button', 'aria-pressed': String(preview === id), onclick: () => { preview = id; page = 0; render(); } }, label);
     const step = (d) => { if (preview === 'menu') sel = (sel + d + S.menu.length) % S.menu.length; else if (preview === 'coloring') { const n = S.coloring ? Math.max(1, S.coloring.keep.length + S.coloring.own.length) : P.coloring.count; page = (page + d + n) % n; } else if (steps()) page = (page % steps() + d + steps()) % steps(); else { const n = Math.ceil(S.settings.length / P.settings.perPage); page = (page + d + n) % n; } redraw(); };
     const a = AREAS[area], keys = (keyHelp() || []).filter(Boolean), results = h('div', { className: 'results' });
-    const VIEWS = { boot: L('Einschalten', 'Power on'), menu: L('Menü', 'Menu'), photo: name('photo'), video: name('video'), music: name('music'), gallery: name('gallery'), coloring: name('coloring'), maze: name('maze'), settings: name('settings'), shutdown: L('Ausschalten', 'Power off'), charge: L('Laden', 'Charging'), lowBattery: L('Akku leer', 'Low battery'), usb: 'USB' };
-    const views = [...new Set([...a.views.filter((v) => v !== 'maze' || mazeReady()), preview])];
+    const VIEWS = { boot: L('Einschalten', 'Power on'), menu: L('Menü', 'Menu'), photo: name('photo'), video: name('video'), music: name('music'), gallery: name('gallery'), coloring: name('coloring'), maze: name('maze'), torch: name('torch'), settings: name('settings'), shutdown: L('Ausschalten', 'Power off'), charge: L('Laden', 'Charging'), lowBattery: L('Akku leer', 'Low battery'), usb: 'USB' };
+    const views = [...new Set([...a.views.filter(ready), preview])];
     const order = [...GROUPS.flatMap(([, list]) => list), 'finish'];
     // the apps in the menu picture are buttons that open their area
     const tiles = preview === 'menu' ? K.theme.menuTiles(S.menu.length) : [];
@@ -703,7 +710,7 @@
       h('aside', {}, h('div', { className: 'card preview' }, h('div', { className: 'screen' }, canvas, tiles.map(([x, y, w, hh], i) => h('button', { type: 'button', className: 'tile', title: name(S.menu[i]), 'aria-label': `${name(S.menu[i])} ${L('einrichten', 'set up')}`, style: `left:${x / 3.2}%;top:${y / 2.4}%;width:${w / 3.2}%;height:${hh / 2.4}%`, onclick: () => { sel = i; go(S.menu[i]); } }))),
         preview === 'menu' && h('p', { className: 'hint' }, L('Klicke im Bild auf eine App, um sie einzurichten.', 'Click an app in the picture to set it up.')), h('p', { id: 'err', className: 'error', role: 'alert' }),
         h('div', { className: 'row' }, views.length > 1 && views.map((v) => tab(v, VIEWS[v])),
-          (['menu', 'settings', 'coloring', 'gallery', 'music', 'maze'].includes(preview) || steps() > 0) && h('span', { className: 'steps' }, h('button', { type: 'button', 'aria-label': L('Zurück', 'Previous'), onclick: () => step(-1) }, '←'), h('button', { type: 'button', 'aria-label': L('Weiter', 'Next'), onclick: () => step(1) }, '→')))),
+          (['menu', 'settings', 'coloring', 'gallery', 'music', 'maze', 'torch'].includes(preview) || steps() > 0) && h('span', { className: 'steps' }, h('button', { type: 'button', 'aria-label': L('Zurück', 'Previous'), onclick: () => step(-1) }, '←'), h('button', { type: 'button', 'aria-label': L('Weiter', 'Next'), onclick: () => step(1) }, '→')))),
         keys.length > 0 && h('div', { className: 'card keys' }, h('h3', {}, L('Tasten auf der Kamera', 'Buttons on the camera')), h('dl', {}, keys.map(([k, text]) => [h('dt', {}, k), h('dd', {}, text)]))),
         h('p', { className: 'hint file' }, `${P.id} ${custom ? L('mit deinen Änderungen geöffnet.', 'opened with your changes.') : L('geöffnet.', 'opened.')} `, h('button', { type: 'button', className: 'link', onclick: () => { orig = null; custom = null; render(); } }, L('Andere Datei öffnen', 'Open another file'))))));
     const again = at >= 0 && focusable()[at]; if (again && again.tagName === tag) again.focus({ preventScroll: true });

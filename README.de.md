@@ -33,11 +33,12 @@ Viele Funktionen lassen sich einzeln ab- oder zuschalten, so wächst die Kamera 
 ![Acht Bildschirme: Foto mit Bilderrahmen, Meine Bilder, Video, Musik, Liederliste, Ausmalen, Labyrinth und Hauptmenü](docs/images/apps-de.png)
 
 - **Foto:** aufgeräumtes Display, Blitz und Zoom auf den Richtungstasten. Im Expertenmodus Bilderrahmen im Live-Bild, im Foto und auf dem Ausdruck, mitgeliefert oder eigene.
-- **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück.
+- **Meine Bilder:** nur Zähler und Akku, Videos mit großem, rundem Abspielknopf. Zurück-Taste halten springt vom Fotomodus zum neuesten Bild und wieder zurück. Auch der Auslöser führt zurück zur Kamera.
 - **Video:** einfache Ansicht mit Licht, Zeit und Akku. Im Expertenmodus Zeitlupe, Zeitraffer und Effekte mit Namen.
 - **Musik:** spielt MP3-Dateien von der SD-Karte. Große Knöpfe, Titel, Lautstärke und Zeit, dazu eine Liederliste, die das laufende Lied markiert.
 - **Ausmalen:** Bilder zum Ausdrucken und Ausmalen, fest in der Kamera oder auf der SD-Karte, in zufälliger Reihenfolge. 36 Bilder sind dabei.
 - **Labyrinth:** Die Kamera erfindet immer neue Labyrinthe zum Ausdrucken. Drei Stufen, als Sterne angezeigt, und acht Bildpaare wie Hund und Knochen.
+- **Taschenlampe:** OK schaltet das weiße Licht der Kamera ein und aus. Es ist nicht sehr hell, hilft aber in dunklen Räumen. Der Bildschirm ist dabei gedimmt, und nach fünf Minuten geht das Licht von selbst aus.
 
 Ein kleines Symbol oben links zeigt, welche App offen ist.
 

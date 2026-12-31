@@ -4,9 +4,9 @@
   const W = 320, H = 240, INK = '#454f5c', FONT = 'Poppins, "Trebuchet MS", "Segoe UI", system-ui, sans-serif';
 /** Main menu, selected row and windows look the same for every camera colour: children find their way by these colours. */
   const SAME = { button: '#f0c465', accent: '#3f6480', dialog: '#4d708a', dialogBorder: '#dbe3cc',
-    tiles: { photo: '#cc8570', video: '#c79a5b', music: '#b5809c', gallery: '#6694ad', coloring: '#80a178', settings: '#998fad', maze: '#5fa3a0' },
+    tiles: { photo: '#cc8570', video: '#c79a5b', music: '#b5809c', gallery: '#6694ad', coloring: '#80a178', settings: '#998fad', torch: '#56659c', maze: '#5fa3a0' },
     // stronger, for the coloured entry between gray ones
-    strong: { photo: '#d9694a', video: '#d4922c', music: '#c25a90', gallery: '#3a86b7', coloring: '#5c9e4c', settings: '#8463c0', maze: '#1f9a94' } };
+    strong: { photo: '#d9694a', video: '#d4922c', music: '#c25a90', gallery: '#3a86b7', coloring: '#5c9e4c', settings: '#8463c0', torch: '#3d4f9e', maze: '#1f9a94' } };
   /** What follows the colour of the camera. body, cheek: mascot; rim: its light outline; bg, strip: backgrounds; panel, rule: list of the settings.
    *  The display of the camera shows pale tones as white, so the backgrounds have to be clearly coloured. */
   const COLORS = {
@@ -50,6 +50,10 @@
       line(x, 7, '#fff', () => { x.moveTo(-28, 27); x.lineTo(-28, -26); x.lineTo(28, -26); x.lineTo(28, 26); x.lineTo(-13, 26); x.lineTo(-13, -11); x.lineTo(13, -11); x.lineTo(13, 8); });
       x.restore();
     },
+    torch(x, c) { // points to the top right
+      x.save(); x.translate(-3, 5); x.rotate(.62); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(-17, -16); x.lineTo(17, -16); x.lineTo(17, -10); x.quadraticCurveTo(16, 0, 9, 5); x.lineTo(9, 26); x.quadraticCurveTo(9, 31, 4, 31); x.lineTo(-4, 31); x.quadraticCurveTo(-9, 31, -9, 26); x.lineTo(-9, 5); x.quadraticCurveTo(-16, 0, -17, -10); x.fill();
+      x.fillStyle = c; rr(x, -3, 9, 6, 11, 3); x.fill(); for (const [a, b, p, q] of [[0, -24, 0, -34], [-13, -23, -18, -32], [13, -23, 18, -32]]) line(x, 5, '#ffd95c', () => { x.moveTo(a, b); x.lineTo(p, q); }); x.restore();
+    },
     settings(x, c) { gear(x, '#fff'); x.fillStyle = c; dot(x, 0, 0, 8.5); },
   };
   // Small symbols of the apps, 22 x 22 dots, drawn dot by dot (one number per line, the highest bit is on the left)
@@ -59,6 +63,7 @@
     music: [0x000000, 0x000fc0, 0x000fc0, 0x000ff0, 0x000ff0, 0x000e70, 0x000e78, 0x000e38, 0x000e38, 0x000e38, 0x000e00, 0x000e00, 0x000e00, 0x000e00, 0x01fe00, 0x03fe00, 0x07fe00, 0x07fe00, 0x07fe00, 0x03fc00, 0x01f800, 0x000000],
     gallery: [0x000000, 0x000000, 0x000078, 0x0000fc, 0x0000fc, 0x0000fc, 0x0060fc, 0x00f078, 0x01f800, 0x03fc00, 0x07fe00, 0x0fff00, 0x1fffb0, 0x3ffff8, 0x3ffffc, 0x3ffffe, 0x3fffff, 0x3fffff, 0x3fffff, 0x3fffff, 0x000000, 0x000000],
     coloring: [0x00007e, 0x0000ff, 0x0001ff, 0x0003ff, 0x0007ff, 0x000fff, 0x001fff, 0x003ffe, 0x007ffc, 0x00fff8, 0x00fff0, 0x007fe0, 0x063fc0, 0x071f80, 0x078f00, 0x0fc600, 0x0fe000, 0x0ff000, 0x1ff000, 0x1f8000, 0x1c0000, 0x000000],
+    torch: [0x000000, 0x020c10, 0x030c30, 0x018c60, 0x018060, 0x000000, 0x07fff8, 0x07fff8, 0x000000, 0x07fff8, 0x07fff8, 0x03fff0, 0x01ffe0, 0x00ffc0, 0x007f80, 0x007380, 0x007380, 0x007380, 0x007f80, 0x007f80, 0x007f80, 0x007f80],
     maze: [0x000000, 0x1ffffe, 0x1ffffe, 0x1ffffe, 0x1ffffe, 0x1e001e, 0x1e001e, 0x1e001e, 0x1e001e, 0x1e1e1e, 0x1e1e1e, 0x1e1e1e, 0x1e1e1e, 0x1e1ffe, 0x1e1ffe, 0x1e1ffe, 0x1e1ffe, 0x1e0000, 0x1e0000, 0x1e0000, 0x1e0000, 0x000000],
   };
   const fresh = (x, bg) => { x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = bg; x.fillRect(0, 0, W, H); };
@@ -169,6 +174,25 @@
       x.save(); x.translate(234, 103); x.scale(.62, .62); ICON.gallery(x, '#6694ad'); x.restore();
       text(x, caption, 160, 218, 20, INK);
     },
+    /** Torch as a figure in the night: asleep, or shining to the top */
+    torch(x, on) {
+      const oval = (c, a, b, p, q) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, p, q, 0, 0, 7); x.fill(); };
+      const star = (c, a, b, r) => { x.fillStyle = c; x.beginPath(); for (let i = 0; i < 8; i++) { const q = i * Math.PI / 4, s = i % 2 ? r * .38 : r; x.lineTo(a + s * Math.sin(q), b - s * Math.cos(q)); } x.fill(); };
+      fresh(x, on ? '#3d4f8c' : '#26335c');
+      if (on) {
+        for (const [c, w] of [['#8f8a78', 0], ['#e9cf78', 26], ['#fff3b0', 62]]) { x.fillStyle = c; x.beginPath(); x.moveTo(124, 136); x.lineTo(w - 20, -6); x.lineTo(340 - w, -6); x.lineTo(196, 136); x.fill(); }
+        for (const p of [[104, 34, 9], [160, 22, 11], [216, 38, 8], [184, 68, 6], [134, 70, 6]]) star('#f0a92e', ...p);
+      } else { for (const p of [[36, 34, 7], [92, 66, 4], [60, 112, 4], [268, 30, 6], [232, 72, 4], [292, 104, 5], [24, 160, 4]]) star('#dfe6ff', ...p); text(x, 'z', 222, 120, 26, '#dfe6ff'); text(x, 'z', 240, 103, 19, '#dfe6ff'); }
+      oval(on ? '#2b3866' : '#1b2547', 160, 238, 120, 16);
+      x.fillStyle = look.body; x.beginPath(); x.moveTo(113, 137); x.lineTo(207, 137); x.quadraticCurveTo(207, 170, 190, 184); x.lineTo(190, 232); x.quadraticCurveTo(190, 240, 182, 240); x.lineTo(138, 240); x.quadraticCurveTo(130, 240, 130, 232); x.lineTo(130, 184); x.quadraticCurveTo(113, 170, 113, 137); x.fill();
+      oval('#fffaf0', 160, 137, 49, 10); oval(on ? '#fff3b0' : '#7b86ab', 160, 136, 41, 6.5);
+      for (const q of [-1, 1]) {
+        if (on) { x.fillStyle = INK; dot(x, 160 + q * 11.4, 166, 4.9); x.fillStyle = '#fff'; dot(x, 161.7 + q * 11.4, 164, 1.7); } else line(x, 3.2, INK, () => x.arc(160 + q * 11.4, 164, 5.2, .2, Math.PI - .2));
+        x.fillStyle = look.cheek; dot(x, 160 + q * 21, 175.5, 4.2);
+      }
+      line(x, 3.3, INK, () => { if (on) x.arc(160, 174.5, 7.1, .25, Math.PI - .25); else { x.moveTo(156, 178); x.lineTo(164, 178); } });
+      x.fillStyle = '#fffaf0'; rr(x, 146, 196, 28, 34, 14); x.fill(); x.fillStyle = on ? '#6fb26a' : '#9aa1a8'; dot(x, 160, on ? 207 : 219, 9);
+    },
     webcam(x, caption) {
       scenery(x, 'pc'); x.save(); x.translate(160, 116); x.scale(1.3, 1.3); mascot(x, 'happy'); x.restore();
       x.fillStyle = '#c4604c'; dot(x, 270, 50, 9); text(x, caption, 160, 218, 22, INK);
@@ -245,7 +269,7 @@
       appPhoto: rgb(look.strong.photo), appVideo: rgb(look.strong.video), appGallery: rgb(look.strong.gallery), appColoring: rgb(look.strong.coloring), appMaze: rgb(look.strong.maze) }; },
   };
   // The other designs (designs.js) draw these screens themselves; symbols, charging and music display are the same everywhere.
-  for (const k of ['menu', 'boot', 'shutdown', 'lowBattery', 'usb', 'webcam', 'cardHint', 'settingsLight']) { const calm = K.theme[k]; K.theme[k] = (...a) => (design ? design[k] : calm)(...a); }
+  for (const k of ['menu', 'boot', 'shutdown', 'lowBattery', 'usb', 'webcam', 'cardHint', 'settingsLight', 'torch']) { const calm = K.theme[k]; K.theme[k] = (...a) => (design ? design[k] : calm)(...a); }
   /** Start picture with a card for whoever finds the camera: the picture moves up, its lowest row fills the gap */
   K.theme.lostFound = (x, title, contact) => {
     K.theme.boot(x, ''); x.drawImage(x.canvas, 0, 34, 320, 206, 0, 0, 320, 206); x.imageSmoothingEnabled = false; x.drawImage(x.canvas, 0, 204, 320, 1, 0, 205, 320, 35); x.imageSmoothingEnabled = true;

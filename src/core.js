@@ -1,7 +1,7 @@
 // Reads and patches firmware images. No DOM, no dependencies: runs in the browser and in Node.
 (function (K) {
   'use strict';
-  K.version = '2.0';
+  K.version = '2.1';
   /** First line under Settings > Version of a file made with this builder; the original version is shown below it */
   K.versionLabel = `KidCam ${K.version}`;
   const hex = (n) => '0x' + n.toString(16);
@@ -220,6 +220,26 @@
       if (this.u32(q.base) !== q.first || photo?.[1] !== q.photoExit + d || view?.[1] !== q.viewExit + d) fail('Quick view: unexpected code');
       q.patch.forEach((w, i) => this.set32(q.base + i * 4, w));
       this.set32(photo[2] + 4, q.photo + d); this.set32(view[2] + 4, q.view + d);
+    }
+    /** "My pictures": the shutter button leads to the photo mode, like in the main menu */
+    photoKey() {
+      const q = this.p.photoKey, d = this.p.versionWindow.runDelta, rows = this.messages(q.window, q.end);
+      if (this.u32(q.base) !== q.first || rows.length !== q.rows || rows.some(([k]) => k === q.key)) fail('Shutter button: unexpected code');
+      q.patch.forEach((w, i) => this.set32(q.base + i * 4, w));
+      [...rows.map(([k, handler]) => [k, handler]), [q.key, q.base + d], [q.end, 0]].flat().forEach((w, i) => this.set32(q.table + i * 4, w));
+      this.set32(q.window, q.table + d);
+    }
+    /** Torch: two pictures (light off, light on) and the task that shows them. Comes after the coloring pages, they give away the old places of these pictures. */
+    setTorch(pictures) {
+      const q = this.p.torch; if (pictures?.length !== 2) fail('Torch: two pictures are needed');
+      if (this.u32(q.base) !== q.first) fail('Torch: unexpected code');
+      const list = pictures.map((jpeg, i) => {
+        const n = K.jpegInfo(jpeg); if (!n || !n.baseline || n.width !== 320 || n.height !== 240 || n.sampling !== '22,11,11') fail('Torch: wrong image format');
+        this.leave([q.off, q.on][i]); this.setEntry([q.off, q.on][i], 0, 0); return jpeg;
+      });
+      list.forEach((jpeg, i) => { const to = this.alloc(jpeg.length); this.bytes.set(jpeg, to); this.setEntry([q.off, q.on][i], to, jpeg.length); });
+      const jal = (to) => (0x04000000 | (((to - q.hook) >> 2) & 0x3ffffff)) >>> 0; this.patch32(q.hook, jal(q.register), jal(q.base));
+      q.patch.forEach((w, i) => this.set32(q.base + i * 4, w));
     }
     pagesStartCode() {
       const q = this.p.pagesStart; if (this.u32(q.base) === q.patch[0]) return;
@@ -663,9 +683,9 @@
 
   /**
    * Builds a firmware. Without options the result is identical to the original.
-   * options: { mainMenu, images: {id: Uint8Array}, settings, defaults, texts: {lang: {id: text}}, colors, icons: {id: palette indices},
+   * options: { mainMenu, torch: [picture off, picture on] (needed for that menu entry), images: {id: Uint8Array}, settings, defaults, texts: {lang: {id: text}}, colors, icons: {id: palette indices},
    *            coloring: { pages: [Uint8Array], shuffle, hint }, font, blink, steadyMenu, simplePhotoMode, lightSettings,
-   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages (only used if anything else changes), startInPhotoMode, startWait (seconds), printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
+   *            version (text), defaultVersion (only used if anything else changes), fixUmlauts, askPrint, quickView, settingsPages and photoKey (only used if anything else changes), startInPhotoMode, startWait (seconds), printHold, plainPrintMessages, simplePictures, appSymbols, simpleVideo: true or 'expert', simpleMusic, frames: [Uint8Array], lockPhotoEffects, sounds: {id: samples}, menuMusic: false, project (JSON, makes the file editable again), timestamp }
    */
   K.build = (original, profile, options = {}) => {
     const o = options, fw = new Firmware(original, profile, o.project ? TAIL + 12 : 0);
@@ -673,6 +693,7 @@
     if (o.font) fw.setFont(o.font); // first, it must be placed behind the glyph table
     for (const [id, jpeg] of Object.entries(o.images || {})) fw.replaceImage(+id, jpeg);
     if (o.coloring) fw.setColoring(o.coloring.pages, o.coloring.shuffle, o.coloring.hint);
+    if (o.mainMenu?.includes('torch')) fw.setTorch(o.torch);
     if (o.askPrint) fw.askPrint();
     if (o.quickView) fw.quickView();
     if (o.startInPhotoMode) fw.startInPhotoMode();
@@ -704,6 +725,7 @@
     const same = fw.bytes.every((b, i) => b === original[i]);
     if (!same) {
       if (o.settingsPages) fw.settingsPages();
+      if (o.photoKey) fw.photoKey();
       if (!o.version && o.defaultVersion) fw.setVersion(o.defaultVersion);
       if (o.project) addProject(fw, original, o.project);
       // The camera installs a file only if its timestamp (or checksum) differs from the installed one.
