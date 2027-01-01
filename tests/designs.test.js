@@ -19,3 +19,10 @@ test('designs: unknown names fall back to the calm design', () => {
   for (const design of ['calm', 'toString', 'newer']) { T.use({ design }); assert.equal(JSON.stringify([T.colors, T.menuTiles(4)]), calm); }
   T.use({ design: 'pixel' }); assert.notEqual(JSON.stringify([T.colors, T.menuTiles(4)]), calm); T.use({});
 });
+
+test('start page: the positions it cuts out fit the picture of all apps (3 x 3 screens)', () => {
+  const fs = require('node:fs'), at = (f) => require('node:path').join(__dirname, '..', f), app = fs.readFileSync(at('src/app.js'), 'utf8');
+  for (const l of ['de', 'en']) { const b = fs.readFileSync(at(`docs/images/apps-${l}.png`)); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1040, 894], 'tools/pictures.mjs and the list "fixed" in src/app.js belong together'); }
+  const order = ['photo', 'gallery', 'video', 'music', 'songs', 'coloring', 'maze', 'torch', 'menu'], cell = (label) => { const [, c, r] = app.match(new RegExp(`'${label}'\\), (\\d), (\\d)\\]`)); return order[+r * 3 + +c]; };
+  assert.deepEqual(['Coloring pages to print', 'Mazes, a new one every time', 'Photos with picture frames', 'Music and audio stories'].map(cell), ['coloring', 'maze', 'photo', 'music']);
+});
